@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Reset Lumatrix</title>
+    <style>
+        body { background: #0A0A0F; color: #fff; font-family: Anton, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        h1 { font-size: 2rem; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Limpiando datos y agregando 5000 gemas...</h1>
+    <script>
+        localStorage.clear();
+        localStorage.setItem('lmx_gems', '5000');
+        localStorage.setItem('lmx_lang', 'es');
+        localStorage.setItem('lmx_audio', 'true');
+        localStorage.setItem('lmx_skins', JSON.stringify(['skin-default']));
+        localStorage.setItem('lmx_skin', 'skin-default');
+        localStorage.setItem('lmx_powerups', JSON.stringify({ time: 3, ghost: 3, lens: 3 }));
+        document.body.innerHTML = '<h1>✅ 5000 GEMAS + 3 POWER-UPS<br>Redirigiendo...</h1>';
+        setTimeout(() => window.location.href = 'index.html', 1500);
+    </script>
+</body>
+</html>

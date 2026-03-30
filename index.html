@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="description" content="LUMATRIX BEAST — Juego futurista de memoria con patrones de colores neón. Entrena tu cerebro con modos épicos.">
+  <meta name="theme-color" content="#06060E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>LUMATRIX BEAST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="particles-canvas"></canvas>
+<div id="bg-effects"></div>
+
+<!-- ====== MAIN MENU ====== -->
+<div id="screen-menu" class="screen active beast-bg">
+  <div class="menu-content">
+    <div class="user-profile-bar">
+      <span id="player-name-menu" class="player-name-tag">JUGADOR</span>
+      <div class="xp-container">
+        <div class="xp-label">
+          <span id="rank-badge" class="rank-badge"><span class="rank-emoji">🔰</span> <span id="rank-name">INICIADO</span></span>
+          <span id="rank-next" class="rank-next"></span>
+        </div>
+        <div class="xp-bar-bg"><div id="xp-fill" class="xp-bar-fill" style="width:10%"></div></div>
+        <div id="rank-desc" class="rank-desc"></div>
+      </div>
+    </div>
+
+    <!-- LOGO -->
+    <div class="logo-container">
+      <div class="logo-beast-icon" style="animation: float 3s ease-in-out infinite;">
+        <svg viewBox="0 0 100 100" class="beast-svg" style="width:70px;height:70px;">
+          <defs>
+            <linearGradient id="beastGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:var(--neon-cyan)"/>
+              <stop offset="50%" style="stop-color:var(--neon-purple)"/>
+              <stop offset="100%" style="stop-color:var(--neon-magenta)"/>
+            </linearGradient>
+            <filter id="glowL"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M 25 20 L 45 20 L 45 60 L 75 60 L 75 80 L 25 80 Z" fill="rgba(0,229,255,0.1)" stroke="url(#beastGradL)" stroke-width="4" filter="url(#glowL)"/>
+          <path d="M 30 25 L 40 25 L 40 65 L 70 65 L 70 75 L 30 75 Z" fill="url(#beastGradL)" opacity="0.8"/>
+        </svg>
+      </div>
+      <h1 class="logo" style="animation: pulse-glow 2s infinite alternate;">LUMATRIX<br><span class="logo-sub">BEAST</span></h1>
+    </div>
+
+    <div class="stats-box beast-panel">
+      <div class="stat">
+        <span class="label">🏆 RÉCORD</span>
+        <span id="best-level-display" class="value highlight-yellow">1</span>
+      </div>
+      <div class="stat">
+        <span class="label">🔥 RACHA</span>
+        <span id="streak-display" class="value highlight-magenta">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">💎 GEMAS</span>
+        <span id="gems-display" class="value highlight-cyan">0</span>
+      </div>
+    </div>
+
+    <div id="streak-bonus-info" class="streak-badge" style="display:none;">🔥 x3 = +10% Bonus</div>
+
+    <div class="menu-tabs">
+      <button id="btn-play" class="btn-beast">⚡ ¡JUGAR!</button>
+      <div class="secondary-tabs">
+        <button id="btn-challenges" class="btn-beast-secondary">🎯 RETOS</button>
+        <button id="btn-store" class="btn-beast-secondary">💎 TIENDA</button>
+      </div>
+      <div class="secondary-tabs">
+        <button id="btn-ranking" class="btn-util">🏆 RANKING</button>
+        <button id="btn-settings" class="btn-util">⚙️ AJUSTES</button>
+      </div>
+      <button id="btn-2player" class="btn-util" style="border-color:rgba(0,229,255,0.25);">👥 2 JUGADORES</button>
+    </div>
+
+    <div class="daily-mission-bar beast-panel">
+      <div class="mission-header">
+        <span class="mission-label">📋 MISIÓN DIARIA:</span>
+        <span id="daily-chest-label" class="daily-chest-tag">🎁 COFRE GRATIS</span>
+      </div>
+      <span id="daily-mission-text" class="mission-text">Completa 5 niveles seguidos</span>
+      <div class="mission-progress-bg"><div id="mission-fill" class="mission-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STORE ====== -->
+<div id="screen-store" class="screen beast-bg">
+  <div class="menu-content store-layout-container">
+    <div class="store-topbar">
+      <h2 class="logo" style="margin:0;font-size:clamp(0.9rem,3.5vw,1.4rem);animation:none;">💎 TIENDA</h2>
+      <span id="store-gems-display" style="font-family:'Orbitron',monospace;font-weight:900;color:var(--neon-cyan);font-size:clamp(1rem,3.5vw,1.4rem);">0</span>
+    </div>
+    <div class="store-tabs">
+      <button class="store-tab active" data-tab="themes">🎨 TEMAS</button>
+      <button class="store-tab" data-tab="chests">📦 COFRES</button>
+      <button class="store-tab" data-tab="powerups">⚡ PODERES</button>
+    </div>
+    <div class="store-grid" id="store-items-container"></div>
+    <button id="btn-store-back" class="btn-back">🔙 VOLVER</button>
+  </div>
+</div>
+
+<!-- ====== SETTINGS ====== -->
+<div id="screen-settings" class="screen beast-bg">
+  <div class="menu-content" style="max-width:440px;">
+    <h2 class="logo" style="font-size:clamp(1.1rem,4.5vw,1.8rem);animation:none;">⚙️ AJUSTES</h2>
+    <div class="beast-panel settings-form">
+      <label class="setting-label" style="color:var(--neon-yellow);">👤 Nombre de Jugador</label>
+      <input type="text" id="input-username" placeholder="TU NOMBRE..." class="beast-input" maxlength="15">
+
+      <label class="setting-label" style="color:var(--neon-magenta);margin-top:6px;">🌐 Idioma</label>
+      <select id="select-lang" class="beast-input"><option value="es">🇲🇽 Español</option><option value="en">🇺🇸 English</option></select>
+
+      <label class="setting-label" style="color:var(--neon-cyan);margin-top:6px;">🔊 Volumen</label>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:0.7rem;color:rgba(255,255,255,0.4);">🔇</span>
+        <input type="range" id="volume-slider" class="beast-range" min="0" max="100" value="70" step="5">
+        <span style="font-size:0.7rem;color:rgba(255,255,255,0.4);">🔊</span>
+      </div>
+
+      <label class="setting-label" style="color:var(--neon-green);margin-top:6px;">📳 Vibración</label>
+      <div class="toggle-row">
+        <span style="color:rgba(255,255,255,0.6);font-family:'Inter',sans-serif;font-size:0.8rem;">Activar Vibración</span>
+        <label class="toggle-switch"><input type="checkbox" id="toggle-vibration" checked><span class="toggle-knob"></span></label>
+      </div>
+
+      <label class="setting-label" style="color:var(--neon-purple);margin-top:6px;">✨ Partículas</label>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:0.7rem;color:rgba(255,255,255,0.4);">Pocas</span>
+        <input type="range" id="particle-density" class="beast-range" min="20" max="120" value="60" step="10">
+        <span style="font-size:0.7rem;color:rgba(255,255,255,0.4);">Muchas</span>
+      </div>
+
+      <label class="setting-label" style="color:var(--neon-orange);margin-top:6px;">📐 Acelerómetro</label>
+      <div class="toggle-row">
+        <span style="color:rgba(255,255,255,0.6);font-family:'Inter',sans-serif;font-size:0.8rem;">Paralaje con movimiento</span>
+        <label class="toggle-switch"><input type="checkbox" id="toggle-accel"><span class="toggle-knob"></span></label>
+      </div>
+
+      <label class="setting-label" style="color:var(--neon-cyan);margin-top:6px;">🎮 Dificultad</label>
+      <select id="select-difficulty" class="beast-input">
+        <option value="easy">😊 Fácil — Más tiempo</option>
+        <option value="normal" selected>🎯 Normal</option>
+        <option value="hard">💀 Difícil — Menos tiempo</option>
+      </select>
+
+      <label class="setting-label" style="color:var(--neon-green);margin-top:8px;">🎁 Código Secreto</label>
+      <div style="display:flex;gap:5px;">
+        <input type="text" id="input-code" placeholder="Ingresa código..." class="beast-input" style="flex:1;font-size:0.85rem;">
+        <button id="btn-apply-code" class="btn-beast-secondary" style="padding:0 0.7rem;font-size:0.85rem;width:auto;">✓</button>
+      </div>
+      <div id="code-feedback" style="color:var(--neon-cyan);font-size:0.7rem;min-height:16px;text-align:center;margin-top:2px;font-family:'Inter',sans-serif;"></div>
+
+      <div class="settings-separator"></div>
+
+      <label class="setting-label" style="color:rgba(255,255,255,0.4);margin-top:6px;">💾 Datos</label>
+      <button id="btn-export-data" class="btn-util" style="margin-top:4px;">📤 EXPORTAR PROGRESO</button>
+      <div style="display:flex;gap:5px;margin-top:4px;">
+        <input type="text" id="input-import" placeholder="Pega código aquí..." class="beast-input" style="flex:1;font-size:0.75rem;">
+        <button id="btn-import-data" class="btn-util" style="width:auto;padding:0 0.6rem;">📥</button>
+      </div>
+
+      <button id="btn-tutorial" class="btn-util" style="margin-top:8px;">📖 VER TUTORIAL</button>
+      <button id="btn-clear-data" class="btn-util" style="color:var(--neon-red);border-color:rgba(255,32,64,0.3);margin-top:4px;">🗑️ BORRAR PROGRESO</button>
+
+      <div class="settings-separator"></div>
+      <div class="credits-section">
+        <span style="color:rgba(255,255,255,0.25);font-size:0.55rem;font-family:'Inter',sans-serif;">LUMATRIX BEAST v2.0 — Hecho con 💜</span>
+      </div>
+    </div>
+    <button id="btn-settings-back" class="btn-back" style="margin-top:0.6rem;">🔙 GUARDAR Y VOLVER</button>
+  </div>
+</div>
+
+<!-- ====== CHALLENGES ====== -->
+<div id="screen-challenges" class="screen beast-bg">
+  <div class="menu-content" style="width:95%;max-width:600px;">
+    <h2 class="logo" style="font-size:clamp(1.1rem,4.5vw,1.8rem);animation:none;">🎯 MODOS DE RETO</h2>
+    <div class="modes-grid">
+      <div class="mode-card" data-mode="classic">
+        <div class="mode-icon">🧠</div><h3 class="mode-title">CLÁSICO</h3>
+        <p class="mode-desc">Memoriza el patrón. 5 segundos.</p>
+        <div class="mode-reward">💎 1X</div>
+        <button class="btn-mode-play" data-mode="classic">▶ JUGAR</button>
+      </div>
+      <div class="mode-card" data-mode="chaos" style="border-color:rgba(255,0,229,0.2);">
+        <div class="mode-icon">👹</div><h3 class="mode-title" style="color:var(--neon-magenta);">CAOS</h3>
+        <p class="mode-desc">¡Los bloques tiemblan!</p>
+        <div class="mode-reward">💎 2X</div>
+        <button class="btn-mode-play" data-mode="chaos" style="background:linear-gradient(135deg,var(--neon-magenta),#aa00cc);">▶ JUGAR</button>
+      </div>
+      <div class="mode-card" data-mode="darkness" style="border-color:rgba(255,255,255,0.04);background:rgba(3,3,6,0.9);">
+        <div class="mode-icon">🌑</div><h3 class="mode-title" style="color:rgba(255,255,255,0.5);">OSCURIDAD</h3>
+        <p class="mode-desc">1 segundo de luz. Total oscuridad.</p>
+        <div class="mode-reward">💎 3X</div>
+        <button class="btn-mode-play" data-mode="darkness" style="background:linear-gradient(135deg,#333,#111);">▶ JUGAR</button>
+      </div>
+      <div class="mode-card" data-mode="infinite" style="border-color:rgba(255,215,0,0.2);">
+        <div class="mode-icon">♾️</div><h3 class="mode-title" style="color:var(--neon-yellow);">INFINITO</h3>
+        <p class="mode-desc">Sin límite. Solo récord.</p>
+        <div class="mode-reward">👑 GLOBAL</div>
+        <button class="btn-mode-play" data-mode="infinite" style="background:linear-gradient(135deg,var(--neon-yellow),#cc9900);color:#000;">▶ JUGAR</button>
+      </div>
+      <div class="mode-card" data-mode="earthquake" style="border-color:rgba(255,136,0,0.2);">
+        <div class="mode-icon">🌋</div><h3 class="mode-title" style="color:var(--neon-orange);">TERREMOTO</h3>
+        <p class="mode-desc">¡Cambian de posición!</p>
+        <div class="mode-reward">💎 3X</div>
+        <button class="btn-mode-play" data-mode="earthquake" style="background:linear-gradient(135deg,var(--neon-orange),#cc6600);">▶ JUGAR</button>
+      </div>
+      <div class="mode-card" data-mode="speed" style="border-color:rgba(0,255,106,0.2);">
+        <div class="mode-icon">⚡</div><h3 class="mode-title" style="color:var(--neon-green);">VELOZ</h3>
+        <p class="mode-desc">¡Tiles desaparecen!</p>
+        <div class="mode-reward">💎 4X</div>
+        <button class="btn-mode-play" data-mode="speed" style="background:linear-gradient(135deg,var(--neon-green),#009944);">▶ JUGAR</button>
+      </div>
+      <div class="mode-card" data-mode="mirror" style="border-color:rgba(155,48,255,0.2);">
+        <div class="mode-icon">🪞</div><h3 class="mode-title" style="color:var(--neon-purple);">ESPEJO</h3>
+        <p class="mode-desc">El patrón se voltea.</p>
+        <div class="mode-reward">💎 2X</div>
+        <button class="btn-mode-play" data-mode="mirror" style="background:linear-gradient(135deg,var(--neon-purple),#6600cc);">▶ JUGAR</button>
+      </div>
+      <div class="mode-card" data-mode="gravity" style="border-color:rgba(0,229,255,0.2);">
+        <div class="mode-icon">🕳️</div><h3 class="mode-title" style="color:var(--neon-cyan);">GRAVEDAD</h3>
+        <p class="mode-desc">Los tiles caen lentamente.</p>
+        <div class="mode-reward">💎 3X</div>
+        <button class="btn-mode-play" data-mode="gravity" style="background:linear-gradient(135deg,#00aadd,#006699);">▶ JUGAR</button>
+      </div>
+      <div class="mode-card" data-mode="cascade" style="border-color:rgba(0,200,255,0.2);">
+        <div class="mode-icon">🌊</div><h3 class="mode-title" style="color:#00c8ff;">CASCADA</h3>
+        <p class="mode-desc">¡Los tiles caen y se mueven!</p>
+        <div class="mode-reward">💎 4X</div>
+        <button class="btn-mode-play" data-mode="cascade" style="background:linear-gradient(135deg,#00c8ff,#0066aa);">▶ JUGAR</button>
+      </div>
+      <div class="mode-card" data-mode="invasion" style="border-color:rgba(255,0,100,0.2);">
+        <div class="mode-icon">👾</div><h3 class="mode-title" style="color:#ff0064;">INVASIÓN</h3>
+        <p class="mode-desc">¡Aparecen tiles nuevos!</p>
+        <div class="mode-reward">💎 5X</div>
+        <button class="btn-mode-play" data-mode="invasion" style="background:linear-gradient(135deg,#ff0064,#990033);">▶ JUGAR</button>
+      </div>
+    </div>
+    <button id="btn-challenges-back" class="btn-back">🔙 VOLVER</button>
+  </div>
+</div>
+
+<!-- ====== RANKING ====== -->
+<div id="screen-ranking" class="screen beast-bg">
+  <div class="menu-content" style="max-width:480px;">
+    <h2 class="logo" style="font-size:clamp(1.1rem,4.5vw,1.8rem);animation:none;">🏆 RANKING</h2>
+    <div class="beast-panel" style="width:100%;"><div id="ranking-list" class="ranking-list"></div></div>
+    <button id="btn-ranking-back" class="btn-back" style="margin-top:0.6rem;">🔙 VOLVER</button>
+  </div>
+</div>
+
+<!-- ====== 2 PLAYER SETUP ====== -->
+<div id="screen-2p-setup" class="screen beast-bg">
+  <div class="menu-content" style="max-width:440px;">
+    <h2 class="logo" style="font-size:clamp(1.1rem,4.5vw,1.8rem);animation:none;">👥 2 JUGADORES</h2>
+    <div class="beast-panel settings-form">
+      <label class="setting-label" style="color:var(--neon-cyan);">🎮 Jugador 1</label>
+      <input type="text" id="p1-name" placeholder="Nombre P1..." class="beast-input" maxlength="10" value="PLAYER 1">
+      <label class="setting-label" style="color:var(--neon-magenta);margin-top:6px;">🎮 Jugador 2</label>
+      <input type="text" id="p2-name" placeholder="Nombre P2..." class="beast-input" maxlength="10" value="PLAYER 2">
+      <label class="setting-label" style="color:var(--neon-yellow);margin-top:6px;">⏱️ Rondas</label>
+      <select id="select-2p-rounds" class="beast-input">
+        <option value="3">3 Rondas</option>
+        <option value="5" selected>5 Rondas</option>
+        <option value="10">10 Rondas</option>
+      </select>
+      <button id="btn-start-2p" class="btn-beast" style="margin-top:10px;">⚡ ¡EMPEZAR DUELO!</button>
+    </div>
+    <button id="btn-2p-back" class="btn-back" style="margin-top:0.6rem;">🔙 VOLVER</button>
+  </div>
+</div>
+
+<!-- ====== GAME ====== -->
+<div id="screen-game" class="screen">
+  <header class="game-header">
+    <div class="hud-left">
+      <button id="btn-game-back" class="btn-back-small">🔙</button>
+      <div class="hud-block">
+        <span class="hud-label" id="current-mode-label">CLÁSICO</span>
+        <span id="player-name-hud" class="hud-player">JUGADOR</span>
+      </div>
+    </div>
+    <div class="hud-center">
+      <div id="instruction-display" class="msg-box msg-prep">¡PREPÁRATE!</div>
+      <div id="combo-display" class="combo-pill hidden">🔥 COMBO x2</div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-block" style="align-items:flex-end;">
+        <span class="hud-label">NIVEL</span>
+        <span id="level-display" class="hud-value highlight-yellow">1</span>
+      </div>
+      <div class="hud-block" style="align-items:flex-end;">
+        <span class="hud-label">VIDAS</span>
+        <div class="lives-container" id="lives-display"></div>
+      </div>
+      <div class="hud-block" style="align-items:flex-end;">
+        <span class="hud-label">💎</span>
+        <span id="hud-gems" class="hud-value highlight-cyan">0</span>
+      </div>
+    </div>
+  </header>
+  <div id="timer-bar" class="timer-bar"><div id="timer-fill" class="timer-fill"></div></div>
+  <div class="powerup-bar" id="powerup-bar">
+    <button class="powerup-btn" id="pu-time" data-pu="time">⏱️<span class="pu-count" id="pu-time-count">0</span></button>
+    <button class="powerup-btn" id="pu-ghost" data-pu="ghost">👻<span class="pu-count" id="pu-ghost-count">0</span></button>
+    <button class="powerup-btn" id="pu-lens" data-pu="lens">🔍<span class="pu-count" id="pu-lens-count">0</span></button>
+  </div>
+  <main class="game-main">
+    <div class="grid-wrapper"><div id="grid-container" class="grid-container"></div></div>
+    <div id="particles-container"></div>
+    <div id="boss-overlay" class="boss-overlay hidden">
+      <div class="boss-warning">⚠️ MEMORY BOSS ⚠️<br><span style="font-size:0.6rem;color:rgba(255,255,255,0.5);font-family:'Inter',sans-serif;">¡Patrón Masivo!</span></div>
+    </div>
+    <div id="countdown-overlay" class="countdown-overlay" style="display:none;"></div>
+  </main>
+</div>
+
+<!-- ====== GAME OVER ====== -->
+<div id="screen-over" class="screen beast-bg-danger">
+  <div class="menu-content">
+    <h2 class="logo danger-color" style="font-size:clamp(1.3rem,5.5vw,2.2rem);">💀 ELIMINADO</h2>
+    <div class="stats-box beast-panel" style="z-index:1;">
+      <div class="stat"><span class="label">NIVEL</span><span id="final-score" class="value highlight-yellow">--</span></div>
+      <div class="stat"><span class="label">GEMAS</span><span id="over-gems-earned" class="value highlight-cyan">0</span></div>
+    </div>
+    <div id="over-stats-detail" class="beast-panel over-stats-detail" style="display:none;z-index:1;"></div>
+    <div id="continue-panel" class="beast-panel" style="border-color:rgba(255,215,0,0.2);text-align:center;z-index:1;">
+      <p style="color:rgba(255,255,255,0.7);font-size:0.8rem;margin-bottom:0.3rem;font-family:'Inter',sans-serif;">¡Continúa desde aquí!</p>
+      <button id="btn-continue" class="btn-beast" style="background:linear-gradient(135deg,var(--neon-yellow),#cc9900);color:#000;">CONTINUAR (💎 50)</button>
+    </div>
+    <div id="chest-reward-panel" class="beast-panel" style="border-color:rgba(var(--particle-color),0.2);text-align:center;display:none;z-index:1;">
+      <p style="color:var(--neon-cyan);font-family:'Orbitron',monospace;font-size:0.75rem;">📦 ¡COFRE ABIERTO!</p>
+      <p id="chest-reward-text" style="color:#fff;font-size:0.95rem;font-family:'Orbitron',monospace;">+50 💎</p>
+    </div>
+    <div class="action-buttons">
+      <button id="btn-retry" class="btn-beast">🔁 ¡EMPEZAR DE CERO!</button>
+      <button id="btn-menu" class="btn-back" style="width:100%;text-align:center;">🔙 SALIR AL MENÚ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 2P RESULTS ====== -->
+<div id="screen-2p-result" class="screen beast-bg">
+  <div class="menu-content" style="max-width:440px;">
+    <h2 id="2p-winner-title" class="logo" style="font-size:clamp(1.3rem,5.5vw,2.2rem);animation:none;">👑 GANADOR</h2>
+    <div class="beast-panel" style="text-align:center;">
+      <div id="2p-results-content"></div>
+    </div>
+    <button id="btn-2p-rematch" class="btn-beast" style="margin-top:0.6rem;">🔁 REVANCHA</button>
+    <button id="btn-2p-menu" class="btn-back" style="margin-top:0.3rem;">🔙 MENÚ</button>
+  </div>
+</div>
+
+<!-- ====== TUTORIAL ====== -->
+<div id="screen-tutorial" class="screen beast-bg">
+  <div class="menu-content" style="max-width:440px;">
+    <h2 class="logo" style="font-size:clamp(1.1rem,4.5vw,1.8rem);animation:none;">📖 CÓMO JUGAR</h2>
+    <div class="beast-panel" style="text-align:center;line-height:1.6;">
+      <p style="font-size:0.85rem;color:rgba(255,255,255,0.8);font-family:'Inter',sans-serif;">
+        <span style="font-size:1.4rem;">👀</span><br>Observa el patrón que aparece<br><br>
+        <span style="font-size:1.4rem;">🧠</span><br>Memoriza las posiciones iluminadas<br><br>
+        <span style="font-size:1.4rem;">👆</span><br>Toca los bloques correctos<br><br>
+        <span style="font-size:1.4rem;">⬆️</span><br>Cada nivel es más difícil<br><br>
+        <span style="font-size:1.4rem;">🔥</span><br>Haz combos de 3+ para bonus<br><br>
+        <span style="font-size:1.4rem;">⏱️👻🔍</span><br>Usa power-ups si necesitas ayuda<br><br>
+        <span style="font-size:1.4rem;">📦</span><br>Abre cofres para ganar skins y power-ups<br><br>
+        <span style="font-size:1.4rem;">🏅</span><br>Sube de rango jugando más niveles
+      </p>
+    </div>
+    <button id="btn-tutorial-back" class="btn-back" style="margin-top:0.6rem;">🔙 VOLVER</button>
+  </div>
+</div>
+
+<!-- ====== CHEST OPENING OVERLAY ====== -->
+<div id="chest-opening-overlay" class="chest-opening-overlay" style="display:none;">
+  <div class="chest-opening-content">
+    <div id="chest-opening-icon" class="chest-opening-icon">📦</div>
+    <div id="chest-opening-result" class="chest-opening-result"></div>
+  </div>
+</div>
+
+<!-- ====== RANK UP OVERLAY ====== -->
+<div id="rank-up-overlay" class="rank-up-overlay" style="display:none;">
+  <div class="rank-up-content">
+    <div class="rank-up-text">🏅 ¡SUBISTE DE RANGO!</div>
+    <div id="rank-up-name" class="rank-up-name"></div>
+    <div id="rank-up-desc" class="rank-up-desc"></div>
+  </div>
+</div>
+
+<!-- ====== STREAK MILESTONE OVERLAY ====== -->
+<div id="streak-overlay" class="streak-milestone-overlay" style="display:none;">
+  <div id="streak-milestone-text" class="streak-milestone-text"></div>
+</div>
+
+<div id="global-toast"></div>
+<script src="js/bundle.js?v=3.1"></script>
+</body>
+</html>
