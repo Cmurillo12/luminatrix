@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="description" content="LUMATRIX BEAST — Juego futurista de memoria con patrones de colores neón. Entrena tu cerebro con modos épicos.">
   <meta name="theme-color" content="#06060E">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
   <title>LUMATRIX BEAST</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,14 +172,49 @@
       </div>
 
       <button id="btn-tutorial" class="btn-util" style="margin-top:8px;">📖 VER TUTORIAL</button>
+      <button id="btn-view-codes" class="btn-util" style="margin-top:4px;color:var(--neon-yellow);border-color:rgba(255,215,0,0.3);">🎁 VER CÓDIGOS SECRETOS</button>
       <button id="btn-clear-data" class="btn-util" style="color:var(--neon-red);border-color:rgba(255,32,64,0.3);margin-top:4px;">🗑️ BORRAR PROGRESO</button>
 
       <div class="settings-separator"></div>
+
+      <!-- COMENTARIOS -->
+      <label class="setting-label comment-section-label">💬 Enviar Recomendación</label>
+      <p style="color:rgba(255,255,255,0.45);font-size:0.7rem;font-family:'Inter',sans-serif;margin-bottom:6px;">¿Tienes una idea o sugerencia? ¡Cuéntanos!</p>
+      <input type="text" id="input-comment-name" placeholder="Tu nombre de usuario..." class="beast-input" maxlength="20" autocomplete="off">
+      <textarea id="input-comment-text" placeholder="Escribe tu comentario o recomendación..." class="beast-input beast-textarea" maxlength="200"></textarea>
+      <button id="btn-send-comment" class="btn-beast btn-comment-send">💬 ENVIAR COMENTARIO</button>
+      <div id="comment-feedback" style="font-size:0.7rem;min-height:16px;text-align:center;margin-top:2px;font-family:'Inter',sans-serif;"></div>
+
+      <div class="settings-separator"></div>
       <div class="credits-section">
-        <span style="color:rgba(255,255,255,0.25);font-size:0.55rem;font-family:'Inter',sans-serif;">LUMATRIX BEAST v2.0 — Hecho con 💜</span>
+        <span style="color:rgba(255,255,255,0.25);font-size:0.55rem;font-family:'Inter',sans-serif;">LUMATRIX BEAST v3.2 — Hecho con 💜</span>
       </div>
     </div>
     <button id="btn-settings-back" class="btn-back" style="margin-top:0.6rem;">🔙 GUARDAR Y VOLVER</button>
+  </div>
+</div>
+
+<!-- ====== COMMENTS SCREEN (solo accesible con código comentarios123) ====== -->
+<div id="screen-comments" class="screen beast-bg">
+  <div class="menu-content" style="max-width:500px;">
+    <h2 class="logo comments-title-logo">💬 RECOMENDACIONES</h2>
+    <p style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;text-align:center;margin-bottom:0.5rem;">Mensajes enviados por la comunidad</p>
+    <div class="beast-panel comments-list-panel">
+      <div id="comments-list"></div>
+    </div>
+    <button id="btn-comments-back" class="btn-back" style="margin-top:0.6rem;">🔙 VOLVER</button>
+  </div>
+</div>
+
+<!-- ====== CODES SCREEN ====== -->
+<div id="screen-codes" class="screen beast-bg">
+  <div class="menu-content" style="max-width:480px;">
+    <h2 class="logo" style="font-size:clamp(1.1rem,4.5vw,1.8rem);animation:none;">🎁 CÓDIGOS SECRETOS</h2>
+    <p style="color:rgba(255,255,255,0.45);font-size:0.72rem;font-family:'Inter',sans-serif;text-align:center;margin-bottom:0.5rem;">¡Úsalos en Ajustes › Código Secreto para ganar recompensas!</p>
+    <div class="beast-panel codes-list-panel">
+      <div id="codes-list-container"></div>
+    </div>
+    <button id="btn-codes-back" class="btn-back" style="margin-top:0.6rem;">🔙 VOLVER</button>
   </div>
 </div>
 
@@ -246,6 +283,12 @@
         <div class="mode-reward">💎 5X</div>
         <button class="btn-mode-play" data-mode="invasion" style="background:linear-gradient(135deg,#ff0064,#990033);">▶ JUGAR</button>
       </div>
+      <div class="mode-card" data-mode="storm" style="border-color:rgba(100,150,255,0.3);">
+        <div class="mode-icon">⚡</div><h3 class="mode-title" style="color:#7799ff;">TORMENTA</h3>
+        <p class="mode-desc">¡Rayos ocultan el patrón!</p>
+        <div class="mode-reward">💎 4X</div>
+        <button class="btn-mode-play" data-mode="storm" style="background:linear-gradient(135deg,#4466ff,#220088);">▶ JUGAR</button>
+      </div>
     </div>
     <button id="btn-challenges-back" class="btn-back">🔙 VOLVER</button>
   </div>
@@ -311,16 +354,27 @@
     </div>
   </header>
   <div id="timer-bar" class="timer-bar"><div id="timer-fill" class="timer-fill"></div></div>
+  <!-- Power Active Indicators -->
+  <div id="power-active-indicator" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; z-index:200; text-align:center;">
+    <div id="power-active-text" style="font-family:'Orbitron',monospace; font-size:clamp(2rem,8vw,4rem); font-weight:900; animation:pulseGlow 0.5s ease-in-out infinite;"></div>
+  </div>
   <div class="powerup-bar" id="powerup-bar">
     <button class="powerup-btn" id="pu-time" data-pu="time">⏱️<span class="pu-count" id="pu-time-count">0</span></button>
     <button class="powerup-btn" id="pu-ghost" data-pu="ghost">👻<span class="pu-count" id="pu-ghost-count">0</span></button>
     <button class="powerup-btn" id="pu-lens" data-pu="lens">🔍<span class="pu-count" id="pu-lens-count">0</span></button>
+    <button id="pu-freeze" class="pu-btn" disabled title="FREEZE: Congela el tiempo" onclick="Game.usePowerup('freeze')">
+      ❄️<span class="pu-count" id="pu-freeze-count">0</span>
+    </button>
   </div>
   <main class="game-main">
     <div class="grid-wrapper"><div id="grid-container" class="grid-container"></div></div>
     <div id="particles-container"></div>
     <div id="boss-overlay" class="boss-overlay hidden">
       <div class="boss-warning">⚠️ MEMORY BOSS ⚠️<br><span style="font-size:0.6rem;color:rgba(255,255,255,0.5);font-family:'Inter',sans-serif;">¡Patrón Masivo!</span></div>
+    </div>
+    <!-- Gem Round Overlay -->
+    <div id="gem-round-overlay" style="display:none; position:fixed; inset:0; pointer-events:none; z-index:50; background:radial-gradient(ellipse at center, rgba(255,215,0,0.2) 0%, transparent 70%); animation: gemRoundBg 1s ease-in-out infinite;">
+      <div class="gem-round-banner" style="position:absolute; top:80px; left:50%; transform:translateX(-50%); font-family:'Orbitron',monospace; font-size:clamp(1rem,4vw,1.6rem); font-weight:900; color:#FFD700; text-shadow:0 0 20px #FFD700; text-align:center; white-space:nowrap; animation:pulseGlow 0.8s ease-in-out infinite;">💎 RONDA DE GEMAS 💎</div>
     </div>
     <div id="countdown-overlay" class="countdown-overlay" style="display:none;"></div>
   </main>
@@ -389,6 +443,14 @@
     <div id="chest-opening-result" class="chest-opening-result"></div>
   </div>
 </div>
+<!-- Epic Chest Celebration -->
+<div id="epic-chest-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:9999; align-items:center; justify-content:center; flex-direction:column; gap:1rem;">
+  <div id="epic-chest-particles" style="position:absolute; inset:0; pointer-events:none; overflow:hidden;"></div>
+  <div class="epic-chest-emoji" style="font-size:5rem; animation:epicChestBurst 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;">🌟</div>
+  <div class="epic-chest-title" style="font-family:'Orbitron',monospace; font-size:clamp(1.5rem,5vw,2.5rem); font-weight:900; color:#FFD700; text-shadow:0 0 30px #FFD700; text-align:center; animation:rainbowGlow 2s linear infinite;">¡COFRE ÉPICO!</div>
+  <div id="epic-chest-reward" class="epic-chest-reward" style="font-family:'Orbitron',monospace; font-size:clamp(1rem,3vw,1.5rem); color:white; text-align:center; padding:0 1rem;"></div>
+  <button class="epic-chest-close" onclick="document.getElementById('epic-chest-overlay').style.display='none';" style="margin-top:1rem; padding:0.75rem 2.5rem; background:linear-gradient(135deg,#FFD700,#FF8C00); border:none; border-radius:12px; font-family:'Orbitron',monospace; font-size:1rem; font-weight:700; color:#000; cursor:pointer; touch-action:manipulation;">✨ ABRIR</button>
+</div>
 
 <!-- ====== RANK UP OVERLAY ====== -->
 <div id="rank-up-overlay" class="rank-up-overlay" style="display:none;">
@@ -405,6 +467,6 @@
 </div>
 
 <div id="global-toast"></div>
-<script src="js/bundle.js?v=3.1"></script>
+<script src="js/bundle.js?v=3.2"></script>
 </body>
 </html>

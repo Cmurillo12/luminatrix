@@ -308,3 +308,567 @@ body.bg-ocean::before { content: ""; position: fixed; inset: 0; pointer-events: 
 @media(max-width:359px){.menu-content{width:97%;gap:0.35rem;padding:0.25rem;}.logo{font-size:1.6rem;margin-bottom:0.2rem;}.beast-panel{padding:0.5rem;}.btn-beast{font-size:0.8rem;padding:0.55rem;}.modes-grid{grid-template-columns:1fr;}.store-grid{grid-template-columns:1fr 1fr;}}
 @media(max-height:500px) and (orientation:landscape){:root{--header-h:42px;}.menu-content{flex-direction:row;flex-wrap:wrap;max-width:90vw;justify-content:center;}.logo{font-size:1.4rem;margin:0;}.grid-wrapper{--grid-size:min(50vh,45vw,280px);}.powerup-btn{width:30px;height:30px;font-size:0.85rem;}}
 @supports(padding:env(safe-area-inset-top)){.game-header{padding-top:env(safe-area-inset-top);}#global-toast{bottom:calc(20px + env(safe-area-inset-bottom));}}
+
+/* ============================================================
+   LUMATRIX BEAST — ENHANCED CSS ADDITIONS
+   ============================================================ */
+
+/* 1. ULTRA TOUCH SENSITIVITY */
+.tile {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+}
+#grid-container {
+  touch-action: manipulation;
+}
+
+/* 2. TILE TEXTURES BY SKIN CLASS */
+
+/* --- Lava / Inferno / Magma --- */
+.skin-lava .tile,
+.skin-inferno .tile,
+.skin-magma .tile {
+  background: radial-gradient(ellipse at 30% 30%, #ff4400, #cc1100, #ff8800, #550000);
+  background-size: 200% 200%;
+  animation: tileAppear 0.25s var(--ease-spring) both, lavaFlow 4s ease-in-out infinite;
+}
+.skin-lava .tile.active-flash,
+.skin-inferno .tile.active-flash,
+.skin-magma .tile.active-flash {
+  background: radial-gradient(ellipse at center, #ffaa00, #ff4400, #cc0000) !important;
+  box-shadow: inset 0 0 25px rgba(255,100,0,0.8), 0 0 30px #ff4400, 0 0 60px #ff2200 !important;
+  filter: brightness(1.4) saturate(1.6) !important;
+}
+
+/* --- Ice / Arctic / Frost --- */
+.skin-ice .tile,
+.skin-arctic .tile,
+.skin-frost .tile {
+  background: linear-gradient(135deg, #001840, #003366, #aaeeff, #004488);
+  background-size: 200% 200%;
+  animation: tileAppear 0.25s var(--ease-spring) both, iceShimmer 3s ease-in-out infinite;
+}
+.skin-ice .tile.active-flash,
+.skin-arctic .tile.active-flash,
+.skin-frost .tile.active-flash {
+  background: linear-gradient(135deg, #aaeeff, #00ccff, #ffffff) !important;
+  box-shadow: inset 0 0 25px rgba(170,238,255,0.9), 0 0 30px #80ddff, 0 0 60px #aaeeff !important;
+  filter: brightness(1.5) saturate(1.4) !important;
+}
+
+/* --- Galaxy / Nebula / Aurora --- */
+.skin-galaxy .tile,
+.skin-nebula .tile,
+.skin-aurora .tile {
+  background: radial-gradient(ellipse at 20% 20%, rgba(170,68,255,0.4), transparent 60%),
+              radial-gradient(ellipse at 80% 80%, rgba(0,200,255,0.3), transparent 60%),
+              linear-gradient(135deg, #050010, #100025);
+  background-size: 300% 300%;
+  animation: tileAppear 0.25s var(--ease-spring) both, lavaFlow 8s ease-in-out infinite;
+}
+.skin-galaxy .tile.active-flash,
+.skin-nebula .tile.active-flash,
+.skin-aurora .tile.active-flash {
+  background: radial-gradient(ellipse at center, #cc44ff, #0044ff, #00ffcc) !important;
+  box-shadow: inset 0 0 25px rgba(150,0,255,0.7), 0 0 30px #aa44ff, 0 0 60px #00ccff !important;
+  filter: brightness(1.4) hue-rotate(20deg) !important;
+}
+
+/* --- Void / Shadow --- */
+.skin-void .tile,
+.skin-shadow .tile {
+  background: linear-gradient(135deg, #020005, #05000a, #030008);
+  border-color: rgba(100,0,200,0.1) !important;
+  box-shadow: inset 0 0 10px rgba(80,0,160,0.15) !important;
+}
+.skin-void .tile.active-flash,
+.skin-shadow .tile.active-flash {
+  background: linear-gradient(135deg, #ffffff, #ddddff) !important;
+  box-shadow: inset 0 0 30px rgba(255,255,255,0.9), 0 0 40px #ffffff, 0 0 80px rgba(255,255,255,0.6) !important;
+  filter: brightness(2) !important;
+}
+
+/* --- Gold --- */
+.skin-gold .tile {
+  background: linear-gradient(135deg, #1a0e00, #3a2000, #ffcc00, #3a2000, #1a0e00);
+  background-size: 300% 100%;
+  animation: tileAppear 0.25s var(--ease-spring) both, shimmer 3s linear infinite;
+  border-color: rgba(255,215,0,0.2) !important;
+}
+.skin-gold .tile.active-flash {
+  background: linear-gradient(135deg, #ffd700, #ffaa00, #ffe066, #ffaa00, #ffd700) !important;
+  box-shadow: inset 0 0 20px rgba(255,200,0,0.8), 0 0 30px #ffd700, 0 0 60px rgba(255,215,0,0.5) !important;
+  filter: brightness(1.4) !important;
+}
+
+/* --- Matrix --- */
+.skin-matrix .tile {
+  background: linear-gradient(180deg, #001a00, #003300, #001a00);
+  border-color: rgba(0,255,65,0.12) !important;
+  box-shadow: inset 0 0 8px rgba(0,200,50,0.1) !important;
+}
+.skin-matrix .tile.active-flash {
+  background: linear-gradient(135deg, #00ff41, #00cc33, #004400) !important;
+  box-shadow: inset 0 0 25px rgba(0,255,65,0.7), 0 0 30px #00ff41, 0 0 60px rgba(0,255,65,0.4) !important;
+  filter: brightness(1.3) !important;
+}
+
+/* --- Phoenix --- */
+.skin-phoenix .tile {
+  background: linear-gradient(180deg, #1a0200, #ff4400, #ffaa00, #1a0200);
+  background-size: 100% 300%;
+  animation: tileAppear 0.25s var(--ease-spring) both, lavaFlow 3s ease-in-out infinite;
+  border-color: rgba(255,100,0,0.2) !important;
+}
+.skin-phoenix .tile.active-flash {
+  background: linear-gradient(135deg, #ffdd00, #ff6600, #ff2200) !important;
+  box-shadow: inset 0 0 25px rgba(255,150,0,0.8), 0 0 30px #ff6600, 0 0 60px #ff2200 !important;
+  filter: brightness(1.4) saturate(1.5) !important;
+}
+
+/* --- Prism / Beast (rainbow) --- */
+.skin-prism .tile,
+.skin-beast .tile {
+  background: conic-gradient(from 0deg, #ff0080, #ff8800, #ffff00, #00ff80, #00ffff, #0080ff, #8000ff, #ff0080);
+  background-size: 200% 200%;
+  animation: tileAppear 0.25s var(--ease-spring) both, rainbowGlow 4s linear infinite;
+  border-color: rgba(255,255,255,0.2) !important;
+  opacity: 0.85;
+}
+.skin-prism .tile.active-flash,
+.skin-beast .tile.active-flash {
+  opacity: 1 !important;
+  filter: brightness(1.6) saturate(1.5) !important;
+  box-shadow: inset 0 0 25px rgba(255,255,255,0.6), 0 0 30px var(--tile-glow), 0 0 60px var(--tile-glow) !important;
+}
+
+/* 3. NEW KEYFRAME ANIMATIONS */
+@keyframes lavaFlow {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+@keyframes iceShimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; filter: brightness(1.3); }
+}
+
+@keyframes warpLine {
+  0%   { transform: scaleX(1) translateX(0); opacity: 1; }
+  100% { transform: scaleX(8) translateX(200px); opacity: 0; }
+}
+
+@keyframes asteroidSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes gemPop {
+  0%   { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-60px) scale(1.5); opacity: 0; }
+}
+
+@keyframes epicChestBurst {
+  0%   { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+  60%  { transform: scale(1.2) rotate(3deg); opacity: 1; }
+  80%  { transform: scale(0.95) rotate(-1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes rainbowGlow {
+  0%   { filter: hue-rotate(0deg) brightness(1.5); }
+  100% { filter: hue-rotate(360deg) brightness(1.5); }
+}
+
+@keyframes powerTimePulse {
+  0%, 100% { box-shadow: inset 0 0 0 3px #00E5FF, 0 0 20px #00E5FF; }
+  50%       { box-shadow: inset 0 0 0 6px #00E5FF, 0 0 50px #00E5FF; }
+}
+
+@keyframes powerGhostAura {
+  0%, 100% { opacity: 0.7; filter: blur(0px); }
+  50%       { opacity: 1; filter: blur(2px) brightness(1.3); }
+}
+
+@keyframes floatGem {
+  0%   { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-80px) scale(0.5); opacity: 0; }
+}
+
+@keyframes gemRoundBg {
+  0%, 100% { background: radial-gradient(ellipse at center, rgba(255,215,0,0.3) 0%, transparent 70%); }
+  50%       { background: radial-gradient(ellipse at center, rgba(255,215,0,0.6) 0%, transparent 70%); }
+}
+
+/* 4. POWER ACTIVATION BODY CLASSES */
+body.power-time-active #grid-container {
+  animation: powerTimePulse 0.5s ease-in-out infinite;
+  background: rgba(0,229,255,0.03);
+}
+
+body.power-ghost-active .tile {
+  opacity: 0.6;
+  animation: tileAppear 0.25s var(--ease-spring) both, powerGhostAura 0.8s ease-in-out infinite !important;
+}
+
+body.power-lens-active .tile.guess-right ~ .tile {
+  box-shadow: inset 0 0 10px rgba(0,229,255,0.2) !important;
+  border-color: rgba(0,229,255,0.3) !important;
+}
+
+body.power-freeze-active #timer-bar .timer-fill {
+  filter: hue-rotate(180deg) brightness(1.5);
+  animation: none !important;
+  transition: none !important;
+}
+
+body.power-freeze-active #grid-container {
+  box-shadow: 0 0 0 2px rgba(0,229,255,0.4), 0 0 20px rgba(0,229,255,0.2);
+}
+
+/* 5. GEM ROUND OVERLAY */
+#gem-round-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255,215,0,0.25) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 50;
+  animation: gemRoundBg 1s ease-in-out infinite;
+}
+#gem-round-overlay .gem-round-banner {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #FFD700, #FF8C00, #FFD700);
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  font-weight: 900;
+  text-align: center;
+  white-space: nowrap;
+  filter: drop-shadow(0 0 10px rgba(255,215,0,0.8));
+}
+
+.gem-float-text {
+  position: fixed;
+  pointer-events: none;
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  font-size: 1.2rem;
+  color: #FFD700;
+  text-shadow: 0 0 10px #FFD700;
+  z-index: 1000;
+  animation: floatGem 1s ease-out forwards;
+}
+
+/* 6. EPIC CHEST OVERLAY */
+#epic-chest-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+}
+#epic-chest-overlay .epic-chest-emoji {
+  font-size: 5rem;
+  animation: epicChestBurst 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, rainbowGlow 1s linear infinite 0.6s;
+}
+#epic-chest-overlay .epic-chest-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 900;
+  color: #FFD700;
+  text-shadow: 0 0 20px #FFD700, 0 0 40px rgba(255,215,0,0.5);
+  text-align: center;
+  animation: rainbowGlow 2s linear infinite;
+}
+#epic-chest-overlay .epic-chest-reward {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: white;
+  text-align: center;
+  opacity: 0.9;
+}
+#epic-chest-overlay .epic-chest-close {
+  margin-top: 1rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #FFD700, #FF8C00);
+  border: none;
+  border-radius: 12px;
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000;
+  cursor: pointer;
+}
+
+/* 7. WARP/ASTEROID CANVAS STYLES */
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.warp-particle {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  transform-origin: center;
+}
+
+/* 8. CHAOS MODE ESCALATION CLASSES */
+.chaos-mode-mid .tile {
+  animation: chaosTile 0.4s ease-in-out infinite alternate !important;
+}
+.chaos-mode-extreme .tile {
+  animation: chaosTile 0.2s ease-in-out infinite alternate !important;
+}
+@keyframes chaosTile {
+  from { transform: translate(var(--rx,0), var(--ry,0)) rotate(var(--rr,0)) scale(var(--rs,1)); }
+  to   { transform: translate(calc(var(--rx,0) * -1), calc(var(--ry,0) * -1)) rotate(calc(var(--rr,0) * -1)) scale(var(--rs,1)); }
+}
+
+/* 9. STORE RARITY HEADERS */
+.store-rarity-header {
+  width: 100%;
+  text-align: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 0.5rem 1rem;
+  margin: 0.5rem 0;
+  border-radius: 8px;
+}
+.store-rarity-header.common {
+  color: #aaa;
+  background: rgba(170,170,170,0.1);
+  border: 1px solid rgba(170,170,170,0.3);
+}
+.store-rarity-header.rare {
+  color: #4488ff;
+  background: rgba(68,136,255,0.1);
+  border: 1px solid rgba(68,136,255,0.3);
+}
+.store-rarity-header.epic {
+  color: #aa44ff;
+  background: rgba(170,68,255,0.1);
+  border: 1px solid rgba(170,68,255,0.3);
+}
+.store-rarity-header.legendary {
+  color: #FFD700;
+  background: rgba(255,215,0,0.1);
+  border: 1px solid rgba(255,215,0,0.4);
+  animation: shimmer 2s linear infinite;
+}
+.store-rarity-header.mythic {
+  background: linear-gradient(90deg, rgba(255,0,128,0.15), rgba(128,0,255,0.15), rgba(255,0,128,0.15));
+  border: 1px solid rgba(255,128,0,0.5);
+  animation: rainbowGlow 2s linear infinite;
+}
+
+.store-skin-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 auto 0.5rem;
+}
+.store-skin-preview .preview-tile {
+  border-radius: 4px;
+  transition: transform 0.2s;
+}
+.store-skin-preview .preview-tile:hover {
+  transform: scale(1.05);
+}
+
+/* 10. SKIN CARD RARITY BORDERS */
+.store-item[data-rarity="rare"] {
+  border-color: rgba(68,136,255,0.4);
+}
+.store-item[data-rarity="epic"] {
+  border-color: rgba(170,68,255,0.6);
+  box-shadow: 0 0 15px rgba(170,68,255,0.2);
+}
+.store-item[data-rarity="legendary"] {
+  border-color: rgba(255,215,0,0.7);
+  box-shadow: 0 0 20px rgba(255,215,0,0.3);
+  animation: shimmer 3s linear infinite;
+}
+.store-item[data-rarity="mythic"] {
+  border-image: linear-gradient(135deg, #ff0080, #8000ff, #ff8000, #ff0080) 1;
+  box-shadow: 0 0 30px rgba(255,0,128,0.4);
+  animation: rainbowGlow 3s linear infinite;
+}
+
+/* ============================================================
+   MEJORAS VISUALES v3.2
+   ============================================================ */
+
+/* --- TILES: BRILLO Y EFECTOS 3D --- */
+.grid-wrapper{perspective:900px;perspective-origin:50% 40%;}
+.grid-container{transform-style:preserve-3d;}
+.tile{
+  background:var(--tile-base);
+  border:1.5px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,0.4),0 3px 8px rgba(0,0,0,0.4),0 0 0 transparent;
+  transition:transform 60ms ease,box-shadow 0.1s,border-color 0.1s;
+  position:relative;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  animation:tileAppear 0.22s var(--ease-spring) both;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.tile::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.07) 0%,transparent 55%);pointer-events:none;border-radius:inherit;}
+.tile:hover:not(.locked):not(.active-flash){
+  transform:translateZ(6px) scale(1.04);
+  border-color:rgba(var(--particle-color),0.35);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,0.3),0 6px 16px rgba(0,0,0,0.5),0 0 12px rgba(var(--particle-color),0.2);
+}
+.tile.active-flash{
+  background:var(--tile-active)!important;
+  box-shadow:
+    inset 0 0 25px rgba(255,255,255,0.7),
+    0 0 35px var(--tile-glow),
+    0 0 70px var(--tile-glow),
+    0 0 110px rgba(var(--particle-color),0.4)!important;
+  transform:translateZ(14px) scale(1.07)!important;
+  border-color:rgba(255,255,255,0.85)!important;
+  transition:none!important;
+  animation:tileFlashPulse3D 0.7s ease-in-out infinite!important;
+  filter:brightness(1.25) saturate(1.4);
+}
+@keyframes tileFlashPulse3D{
+  0%,100%{box-shadow:inset 0 0 25px rgba(255,255,255,0.7),0 0 35px var(--tile-glow),0 0 70px var(--tile-glow);transform:translateZ(14px) scale(1.07);}
+  50%{box-shadow:inset 0 0 40px rgba(255,255,255,0.95),0 0 60px var(--tile-glow),0 0 120px var(--tile-glow),0 0 160px rgba(var(--particle-color),0.3);transform:translateZ(20px) scale(1.1);}
+}
+.tile.guess-right{
+  background:var(--neon-green)!important;
+  box-shadow:inset 0 0 20px rgba(255,255,255,0.5),0 0 30px var(--neon-green),0 0 60px var(--neon-green)!important;
+  transform:translateZ(10px) scale(1.06)!important;
+  border-color:rgba(255,255,255,0.6)!important;
+  pointer-events:none;transition:none!important;
+  filter:brightness(1.2);
+}
+.tile.guess-wrong{
+  background:var(--neon-red)!important;
+  box-shadow:inset 0 0 20px rgba(255,255,255,0.4),0 0 30px var(--neon-red),0 0 60px var(--neon-red)!important;
+  transform:translateZ(8px)!important;
+  border-color:rgba(255,255,255,0.5)!important;
+  pointer-events:none;transition:none!important;
+}
+
+/* --- COLORES MRBEAST — ROOT OVERRIDE --- */
+:root{
+  --neon-cyan:#00E5FF;
+  --neon-magenta:#FF00CC;
+  --neon-yellow:#FFD700;
+  --neon-green:#00FF6A;
+  --neon-orange:#FF6600;
+  --neon-red:#FF1040;
+  --neon-purple:#AA22FF;
+  --tile-base:rgba(10,12,32,0.82);
+}
+/* Botones principales más vibrantes */
+.btn-beast{
+  background:linear-gradient(135deg,#00CFFF,#0055FF)!important;
+  box-shadow:0 0 18px rgba(0,180,255,0.45),0 4px 12px rgba(0,0,0,0.4)!important;
+  font-weight:900;letter-spacing:0.05em;
+  text-shadow:0 0 8px rgba(255,255,255,0.5);
+  border:1px solid rgba(255,255,255,0.15)!important;
+  transition:transform 0.12s,box-shadow 0.12s!important;
+}
+.btn-beast:active{transform:scale(0.95)!important;}
+.btn-back{
+  background:rgba(255,255,255,0.06)!important;
+  border:1px solid rgba(255,255,255,0.12)!important;
+  transition:transform 0.1s!important;
+}
+.btn-back:active{transform:scale(0.95)!important;}
+
+/* --- MODO TORMENTA --- */
+@keyframes stormFlash{0%{opacity:0.9;transform:scale(1);}60%{opacity:0.7;}100%{opacity:0;transform:scale(1.05);}}
+@keyframes stormScreenPulse{0%,100%{background:transparent;}50%{background:rgba(80,120,255,0.12);}}
+.storm-mode{position:relative;}
+.storm-lightning{position:absolute;z-index:10;pointer-events:none;border-radius:4px;}
+.storm-screen-flash{animation:stormScreenPulse 0.3s ease-out!important;}
+.storm-mode .tile{transition:filter 0.1s;}
+
+/* --- RESPONSIVE MEJORADO --- */
+@media(max-width:420px){
+  .menu-content{padding:0.5rem 0.4rem 1rem!important;gap:0.45rem!important;}
+  .btn-beast{font-size:clamp(0.75rem,3.5vw,0.9rem)!important;padding:0.65rem 1rem!important;min-height:48px;}
+  .btn-back{font-size:clamp(0.7rem,3vw,0.85rem)!important;padding:0.55rem 0.8rem!important;min-height:44px;}
+  .game-header{padding:0 0.3rem!important;}
+  .hud-value{font-size:clamp(1.1rem,5vw,1.6rem)!important;}
+  .tile{border-radius:6px!important;}
+  .mode-card{padding:0.7rem 0.5rem!important;}
+  .powerup-btn{min-width:44px!important;min-height:44px!important;font-size:1.2rem!important;}
+  .beast-panel{padding:0.7rem!important;}
+  .beast-input{font-size:0.85rem!important;padding:0.5rem 0.7rem!important;}
+  .store-item{min-width:130px!important;}
+}
+@media(max-width:360px){
+  .logo{font-size:clamp(1.2rem,6vw,1.6rem)!important;}
+  .btn-beast{font-size:0.75rem!important;padding:0.6rem 0.7rem!important;}
+  .modes-grid{grid-template-columns:1fr 1fr!important;gap:0.4rem!important;}
+}
+@media(min-width:700px){
+  .menu-content{max-width:520px!important;}
+  .modes-grid{grid-template-columns:repeat(3,1fr)!important;}
+  .tile{border-radius:10px!important;}
+  .btn-beast{font-size:1rem!important;padding:0.8rem 1.5rem!important;}
+}
+@media(min-width:1024px){
+  .modes-grid{grid-template-columns:repeat(4,1fr)!important;}
+  .menu-content{max-width:640px!important;}
+}
+
+/* --- PANTALLA DE COMENTARIOS --- */
+.comments-title-logo{font-size:clamp(1.1rem,4.5vw,1.8rem);animation:none;}
+.comments-list-panel{width:100%;max-height:62vh;overflow-y:auto;padding:0.6rem;scrollbar-width:thin;scrollbar-color:rgba(var(--particle-color),0.3) transparent;}
+.comments-list-panel::-webkit-scrollbar{width:4px;}
+.comments-list-panel::-webkit-scrollbar-thumb{background:rgba(var(--particle-color),0.4);border-radius:4px;}
+.comment-empty{color:rgba(255,255,255,0.35);text-align:center;font-size:0.8rem;padding:1.5rem;font-family:'Inter',sans-serif;}
+.comment-card{background:rgba(255,255,255,0.04);border:1px solid rgba(var(--particle-color),0.15);border-radius:10px;padding:0.7rem 0.8rem;margin-bottom:0.5rem;animation:fadeInUp 0.3s ease-out both;}
+.comment-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;}
+.comment-username{font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;color:var(--neon-cyan);}
+.comment-date{font-size:0.62rem;color:rgba(255,255,255,0.3);font-family:'Inter',sans-serif;}
+.comment-text{color:rgba(255,255,255,0.8);font-size:0.78rem;font-family:'Inter',sans-serif;line-height:1.45;}
+/* Formulario */
+.comment-section-label{color:var(--neon-cyan);margin-top:10px!important;}
+.beast-textarea{resize:none;height:78px;font-family:'Inter',sans-serif;font-size:0.8rem;line-height:1.4;margin-top:4px;}
+.btn-comment-send{margin-top:6px;background:linear-gradient(135deg,var(--neon-cyan),#0077cc)!important;font-size:0.82rem;}
+
+/* --- PANTALLA DE CÓDIGOS --- */
+.codes-list-panel{width:100%;max-height:65vh;overflow-y:auto;padding:0.5rem;scrollbar-width:thin;scrollbar-color:rgba(var(--particle-color),0.3) transparent;}
+.codes-list-panel::-webkit-scrollbar{width:4px;}
+.codes-list-panel::-webkit-scrollbar-thumb{background:rgba(var(--particle-color),0.4);border-radius:4px;}
+.code-item{display:flex;align-items:center;gap:0.6rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:0.5rem 0.7rem;margin-bottom:0.3rem;transition:border-color 0.2s;}
+.code-item:hover{border-color:rgba(var(--particle-color),0.3);}
+.code-item.code-used{opacity:0.45;}
+.code-number{font-family:'Orbitron',monospace;font-size:0.65rem;color:rgba(255,255,255,0.25);min-width:20px;text-align:right;}
+.code-info{flex:1;min-width:0;}
+.code-text{font-family:'Orbitron',monospace;font-size:0.78rem;font-weight:700;color:var(--neon-yellow);letter-spacing:0.03em;}
+.code-reward{font-size:0.65rem;color:rgba(255,255,255,0.5);font-family:'Inter',sans-serif;margin-top:1px;}
+.code-status{font-size:1rem;}
