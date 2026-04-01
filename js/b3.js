@@ -1,50 +1,104 @@
-// ====== 40 THEMES ======
+// ====== 40 THEMES — Lumatrix Beast v4.0 ======
 const THEMES_DATA=[
-{id:'skin-default',name:'NORMAL',emoji:'\u2B1C',desc:'El clasico.',price:0,theme:'',skinClass:'skin-default',rarity:'common'},
-{id:'skin-electric',name:'ELECTRIC',emoji:'\u26A1',desc:'Plasma puro.',price:0,theme:'',skinClass:'skin-electric',rarity:'common'},
-{id:'skin-neon',name:'NEON',emoji:'\u{1F308}',desc:'Luces futuras.',price:0,theme:'theme-neon',skinClass:'skin-neon',rarity:'common'},
-{id:'skin-ocean',name:'OCEAN',emoji:'\u{1F30A}',desc:'Profundidad azul.',price:50,theme:'theme-ocean',skinClass:'skin-ocean',rarity:'common'},
-{id:'skin-toxic',name:'TOXIC',emoji:'\u2623\uFE0F',desc:'Verde acido.',price:50,theme:'theme-toxic',skinClass:'skin-toxic',rarity:'common'},
-{id:'skin-sunset',name:'SUNSET',emoji:'\u{1F304}',desc:'Atardecer calido.',price:80,theme:'theme-sunset',skinClass:'skin-sunset',rarity:'common'},
-{id:'skin-mint',name:'MINT',emoji:'\u{1F343}',desc:'Frescura verde.',price:80,theme:'theme-mint',skinClass:'skin-mint',rarity:'common'},
-{id:'skin-coral',name:'CORAL',emoji:'\u{1FAB8}',desc:'Arrecife tropical.',price:100,theme:'theme-coral',skinClass:'skin-coral',rarity:'common'},
-{id:'skin-storm',name:'STORM',emoji:'\u{1F329}\uFE0F',desc:'Tormenta electrica.',price:100,theme:'theme-storm',skinClass:'skin-storm',rarity:'common'},
-{id:'skin-steel',name:'STEEL',emoji:'\u{1F529}',desc:'Metal frio.',price:120,theme:'theme-steel',skinClass:'skin-steel',rarity:'common'},
-// rare - updated prices
-{id:'skin-ice',name:'ICE',emoji:'\u2744\uFE0F',desc:'Cristal congelado.',price:500,theme:'theme-ice',skinClass:'skin-ice',rarity:'rare'},
-{id:'skin-lava',name:'LAVA',emoji:'\u{1F525}',desc:'Magma ardiente.',price:550,theme:'theme-lava',skinClass:'skin-lava',rarity:'rare'},
-{id:'skin-gold',name:'GOLD',emoji:'\u2728',desc:'Riqueza infinita.',price:600,theme:'theme-gold',skinClass:'skin-gold',rarity:'rare'},
-{id:'skin-sakura',name:'SAKURA',emoji:'\u{1F338}',desc:'Flores de cerezo.',price:650,theme:'theme-sakura',skinClass:'skin-sakura',rarity:'rare'},
-{id:'skin-candy',name:'CANDY',emoji:'\u{1F36D}',desc:'Dulce neon.',price:700,theme:'theme-candy',skinClass:'skin-candy',rarity:'rare'},
-{id:'skin-jade',name:'JADE',emoji:'\u{1F7E2}',desc:'Piedra preciosa.',price:750,theme:'theme-jade',skinClass:'skin-jade',rarity:'rare'},
-{id:'skin-thunder',name:'THUNDER',emoji:'\u26C8\uFE0F',desc:'Relampago puro.',price:800,theme:'theme-thunder',skinClass:'skin-thunder',rarity:'rare'},
-{id:'skin-ruby',name:'RUBY',emoji:'\u2666\uFE0F',desc:'Gema roja.',price:850,theme:'theme-ruby',skinClass:'skin-ruby',rarity:'rare'},
-{id:'skin-frost',name:'FROST',emoji:'\u{1F9CA}',desc:'Escarcha brillante.',price:900,theme:'theme-frost',skinClass:'skin-frost',rarity:'rare'},
-{id:'skin-dusk',name:'DUSK',emoji:'\u{1F306}',desc:'Crepusculo.',price:950,theme:'theme-dusk',skinClass:'skin-dusk',rarity:'rare',minRank:10},
-// epic - updated prices
-{id:'skin-crystal',name:'CRYSTAL',emoji:'\u{1F48E}',desc:'Diamante facetado.',price:1500,theme:'',skinClass:'skin-crystal',rarity:'epic',minRank:15},
-{id:'skin-galaxy',name:'GALAXY',emoji:'\u{1F30C}',desc:'Cosmos infinito.',price:1600,theme:'theme-galaxy',skinClass:'skin-galaxy',rarity:'epic',minRank:15},
-{id:'skin-ember',name:'EMBER',emoji:'\u{1FAA8}',desc:'Brasas brillantes.',price:1800,theme:'theme-ember',skinClass:'skin-ember',rarity:'epic'},
-{id:'skin-aurora',name:'AURORA',emoji:'\u{1F30C}',desc:'Luces boreales.',price:2000,theme:'theme-aurora',skinClass:'skin-aurora',rarity:'epic',minRank:20},
-{id:'skin-phantom',name:'PHANTOM',emoji:'\u{1F47B}',desc:'Espiritu purpura.',price:2200,theme:'theme-phantom',skinClass:'skin-phantom',rarity:'epic'},
-{id:'skin-jungle',name:'JUNGLE',emoji:'\u{1F33F}',desc:'Selva mistica.',price:2500,theme:'theme-jungle',skinClass:'skin-jungle',rarity:'epic',minRank:20},
-{id:'skin-royal',name:'ROYAL',emoji:'\u{1F451}',desc:'Realeza purpura.',price:2800,theme:'theme-royal',skinClass:'skin-royal',rarity:'epic',minRank:25},
-{id:'skin-blood',name:'BLOOD',emoji:'\u{1FA78}',desc:'Rojo intenso.',price:3000,theme:'theme-blood',skinClass:'skin-blood',rarity:'epic',minRank:30},
-{id:'skin-cyber',name:'CYBER',emoji:'\u{1F916}',desc:'Digital futurista.',price:3000,theme:'theme-cyber',skinClass:'skin-cyber',rarity:'epic'},
-{id:'skin-solar',name:'SOLAR',emoji:'\u2600\uFE0F',desc:'Energia solar.',price:3200,theme:'theme-solar',skinClass:'skin-solar',rarity:'epic',minRank:30},
-// legendary - updated prices
-{id:'skin-matrix',name:'MATRIX',emoji:'\u{1F4BB}',desc:'Codigo digital.',price:5000,theme:'theme-matrix',skinClass:'skin-matrix',rarity:'legendary',minRank:40},
-{id:'skin-inferno',name:'INFERNO',emoji:'\u{1F525}',desc:'Fuego infernal.',price:6000,theme:'theme-inferno',skinClass:'skin-inferno',rarity:'legendary',minRank:40},
-{id:'skin-nebula',name:'NEBULA',emoji:'\u{1F320}',desc:'Nebulosa cosmica.',price:7000,theme:'theme-nebula',skinClass:'skin-nebula',rarity:'legendary'},
-{id:'skin-arctic',name:'ARCTIC',emoji:'\u2744\uFE0F',desc:'Hielo artico.',price:8000,theme:'theme-arctic',skinClass:'skin-arctic',rarity:'legendary',minRank:50},
-{id:'skin-void',name:'VOID',emoji:'\u{1F573}\uFE0F',desc:'Vacio absoluto.',price:9000,theme:'theme-void',skinClass:'skin-void',rarity:'legendary',minRank:50},
-{id:'skin-magma',name:'MAGMA',emoji:'\u{1F30B}',desc:'Centro de la tierra.',price:10000,theme:'theme-magma',skinClass:'skin-magma',rarity:'legendary',minRank:50},
-// mythic - updated prices
-{id:'skin-phoenix',name:'PHOENIX',emoji:'\u{1F985}',desc:'Renacimiento.',price:15000,theme:'theme-phoenix',skinClass:'skin-phoenix',rarity:'mythic',minRank:65},
-{id:'skin-shadow',name:'SHADOW',emoji:'\u{1F311}',desc:'Oscuridad eterna.',price:20000,theme:'theme-shadow',skinClass:'skin-shadow',rarity:'mythic',minRank:65},
-{id:'skin-prism',name:'PRISM',emoji:'\u{1F52E}',desc:'Prisma magico.',price:35000,theme:'theme-prism',skinClass:'skin-prism',rarity:'mythic',minRank:75},
-{id:'skin-beast',name:'BEAST',emoji:'\u{1F479}',desc:'El maximo poder.',price:50000,theme:'theme-beast',skinClass:'skin-beast',rarity:'mythic',minRank:75}
+// common
+{id:'skin-default',name:'NORMAL',emoji:'\u2B1C',desc:'Luz Magenta \u2192 Azul. Lluvia lenta de colores MrBeast.',price:0,theme:'',skinClass:'skin-default',rarity:'common'},
+{id:'skin-electric',name:'ELECTRIC',emoji:'\u26A1',desc:'Luz Azul Oscuro \u2192 Verde Glow. Rayos aleatorios.',price:0,theme:'',skinClass:'skin-electric',rarity:'common'},
+{id:'skin-neon',name:'NEON',emoji:'\u{1F308}',desc:'Luz Azul Ne\u00f3n \u2192 Amarillo Ne\u00f3n. Lluvia glow.',price:0,theme:'theme-neon',skinClass:'skin-neon',rarity:'common'},
+{id:'skin-ocean',name:'OCEAN',emoji:'\u{1F30A}',desc:'Luz Azul Mar \u2192 Arena. Olas rompiendo.',price:50,theme:'theme-ocean',skinClass:'skin-ocean',rarity:'common'},
+{id:'skin-toxic',name:'TOXIC',emoji:'\u2623\uFE0F',desc:'Luz Amarillo \u2192 Verde T\u00f3xico. Burbujas de slime.',price:50,theme:'theme-toxic',skinClass:'skin-toxic',rarity:'common'},
+{id:'skin-sunset',name:'SUNSET',emoji:'\u{1F304}',desc:'Luz Naranja \u2192 Violeta. Atardecer vaporwave.',price:80,theme:'theme-sunset',skinClass:'skin-sunset',rarity:'common'},
+{id:'skin-storm',name:'STORM',emoji:'\u{1F329}\uFE0F',desc:'Luz Gris \u2192 Blanco Flash. Lluvia densa y rayos.',price:100,theme:'theme-storm',skinClass:'skin-storm',rarity:'common'},
+{id:'skin-mint',name:'MINT',emoji:'\u{1F343}',desc:'Luz Verde Menta \u2192 Cian. Brisa suave y refrescante.',price:80,theme:'theme-mint',skinClass:'skin-mint',rarity:'common'},
+{id:'skin-coral',name:'CORAL',emoji:'\u{1FAB8}',desc:'Luz Coral \u2192 Rosa. Arrecife tropical brillante.',price:100,theme:'theme-coral',skinClass:'skin-coral',rarity:'common'},
+{id:'skin-steel',name:'STEEL',emoji:'\u{1F529}',desc:'Luz Plata \u2192 Azul Met\u00e1lico. Frialdad industrial.',price:120,theme:'theme-steel',skinClass:'skin-steel',rarity:'common'},
+// rare
+{id:'skin-ice',name:'ICE',emoji:'\u2744\uFE0F',desc:'Luz Cyan \u2192 Blanco. Escarcha y copos de nieve.',price:500,theme:'theme-ice',skinClass:'skin-ice',rarity:'rare'},
+{id:'skin-lava',name:'LAVA',emoji:'\u{1F525}',desc:'Luz Rojo Oscuro \u2192 Naranja Fuego. Magma fluyendo.',price:550,theme:'theme-lava',skinClass:'skin-lava',rarity:'rare'},
+{id:'skin-gold',name:'GOLD',emoji:'\u2728',desc:'Luz Dorado \u2192 Brillo Blanco. Monedas y lingotes.',price:600,theme:'theme-gold',skinClass:'skin-gold',rarity:'rare'},
+{id:'skin-sakura',name:'SAKURA',emoji:'\u{1F338}',desc:'Luz Rosa Pastel \u2192 Blanco. P\u00e9talos de cerezo.',price:650,theme:'theme-sakura',skinClass:'skin-sakura',rarity:'rare'},
+{id:'skin-candy',name:'CANDY',emoji:'\u{1F36D}',desc:'Luz Rosa Chicle \u2192 Turquesa. Confeti y dulces.',price:700,theme:'theme-candy',skinClass:'skin-candy',rarity:'rare'},
+{id:'skin-jade',name:'JADE',emoji:'\u{1F7E2}',desc:'Luz Verde Esmeralda \u2192 Blanco. Piedra preciosa.',price:750,theme:'theme-jade',skinClass:'skin-jade',rarity:'rare'},
+{id:'skin-thunder',name:'THUNDER',emoji:'\u26C8\uFE0F',desc:'Luz Amarillo \u2192 Blanco. Rel\u00e1mpago puro.',price:800,theme:'theme-thunder',skinClass:'skin-thunder',rarity:'rare'},
+{id:'skin-ruby',name:'RUBY',emoji:'\u2666\uFE0F',desc:'Luz Rub\u00ed \u2192 Blanco. Gema roja encendida.',price:850,theme:'theme-ruby',skinClass:'skin-ruby',rarity:'rare'},
+{id:'skin-frost',name:'FROST',emoji:'\u{1F9CA}',desc:'Luz Azul Hielo \u2192 Blanco. Escarcha brillante.',price:900,theme:'theme-frost',skinClass:'skin-frost',rarity:'rare'},
+{id:'skin-dusk',name:'DUSK',emoji:'\u{1F306}',desc:'Luz Rosa \u2192 Violeta. Crep\u00fasculo m\u00e1gico.',price:950,theme:'theme-dusk',skinClass:'skin-dusk',rarity:'rare',minRank:10},
+// epic
+{id:'skin-crystal',name:'CRYSTAL',emoji:'\u{1F48E}',desc:'Luz Diamante \u2192 Arco\u00edris. Cristales rotando.',price:1500,theme:'',skinClass:'skin-crystal',rarity:'epic',minRank:15},
+{id:'skin-galaxy',name:'GALAXY',emoji:'\u{1F30C}',desc:'Luz P\u00farpura \u2192 Estelar. Nebulosas y estrellas fugaces.',price:1600,theme:'theme-galaxy',skinClass:'skin-galaxy',rarity:'epic',minRank:15},
+{id:'skin-ember',name:'EMBER',emoji:'\u{1FAA8}',desc:'Luz Naranja \u2192 Rojo. Brasas volando en el viento.',price:1800,theme:'theme-ember',skinClass:'skin-ember',rarity:'epic'},
+{id:'skin-aurora',name:'AURORA',emoji:'\u{1F30C}',desc:'Luz Verde Norte \u2192 Violeta. Ondas boreales.',price:2000,theme:'theme-aurora',skinClass:'skin-aurora',rarity:'epic',minRank:20},
+{id:'skin-phantom',name:'PHANTOM',emoji:'\u{1F47B}',desc:'Luz Negro \u2192 Morado. Humo espectral sigue el dedo.',price:2200,theme:'theme-phantom',skinClass:'skin-phantom',rarity:'epic'},
+{id:'skin-jungle',name:'JUNGLE',emoji:'\u{1F33F}',desc:'Luz Verde Selva \u2192 Amarillo. Vegetaci\u00f3n exuberante.',price:2500,theme:'theme-jungle',skinClass:'skin-jungle',rarity:'epic',minRank:20},
+{id:'skin-royal',name:'ROYAL',emoji:'\u{1F451}',desc:'Luz P\u00farpura Real \u2192 Dorado. Realeza absoluta.',price:2800,theme:'theme-royal',skinClass:'skin-royal',rarity:'epic',minRank:25},
+{id:'skin-blood',name:'BLOOD',emoji:'\u{1FA78}',desc:'Luz Rojo Sangre \u2192 Blanco. Intensidad m\u00e1xima.',price:3000,theme:'theme-blood',skinClass:'skin-blood',rarity:'epic',minRank:30},
+{id:'skin-cyber',name:'CYBER SOLAR',emoji:'\u{1F916}',desc:'Luz Amarillo Sol \u2192 Negro. Sol digital con glitches.',price:3000,theme:'theme-cyber',skinClass:'skin-cyber',rarity:'epic'},
+{id:'skin-solar',name:'SOLAR',emoji:'\u2600\uFE0F',desc:'Luz Solar \u2192 Negro Espacio. Energ\u00eda estelar.',price:3200,theme:'theme-solar',skinClass:'skin-solar',rarity:'epic',minRank:30},
+// legendary
+{id:'skin-matrix',name:'MATRIX',emoji:'\u{1F4BB}',desc:'Luz Verde C\u00f3digo \u2192 Verde Lima. Lluvia de c\u00f3digo.',price:5000,theme:'theme-matrix',skinClass:'skin-matrix',rarity:'legendary',minRank:40},
+{id:'skin-inferno',name:'INFERNO',emoji:'\u{1F525}',desc:'Luz Rojo \u2192 Naranja Oscuro. Fuego infernal total.',price:6000,theme:'theme-inferno',skinClass:'skin-inferno',rarity:'legendary',minRank:40},
+{id:'skin-nebula',name:'NEBULA',emoji:'\u{1F320}',desc:'Luz Cosmos \u2192 Estelar. Nebulosa cosm\u00edca expansiva.',price:7000,theme:'theme-nebula',skinClass:'skin-nebula',rarity:'legendary'},
+{id:'skin-arctic',name:'ARCTIC',emoji:'\u2744\uFE0F',desc:'Luz Azul Glaciar \u2192 Turquesa. Tormenta de nieve.',price:8000,theme:'theme-arctic',skinClass:'skin-arctic',rarity:'legendary',minRank:50},
+{id:'skin-void',name:'VOID',emoji:'\u{1F573}\uFE0F',desc:'Luz Gris Oscuro \u2192 Blanco Singular. Agujero negro.',price:9000,theme:'theme-void',skinClass:'skin-void',rarity:'legendary',minRank:50},
+{id:'skin-magma',name:'MAGMA',emoji:'\u{1F30B}',desc:'Luz Naranja \u2192 Rojo Sangre. Grietas en el suelo.',price:10000,theme:'theme-magma',skinClass:'skin-magma',rarity:'legendary',minRank:50},
+// mythic
+{id:'skin-phoenix',name:'PHOENIX',emoji:'\u{1F985}',desc:'Luz Naranja Fuego \u2192 Oro. Plumas de fuego y cenizas.',price:15000,theme:'theme-phoenix',skinClass:'skin-phoenix',rarity:'mythic',minRank:65},
+{id:'skin-shadow',name:'SHADOW',emoji:'\u{1F311}',desc:'Luz Gris Ceniza \u2192 Negro Absoluto. Sombras vivas.',price:20000,theme:'theme-shadow',skinClass:'skin-shadow',rarity:'mythic',minRank:65},
+{id:'skin-prism',name:'PRISM',emoji:'\u{1F52E}',desc:'Luz RGB Cambiante \u2192 Blanco. Fondo explosivo de color.',price:35000,theme:'theme-prism',skinClass:'skin-prism',rarity:'mythic',minRank:75},
+{id:'skin-beast',name:'BEAST',emoji:'\u{1F479}',desc:'Luz Magenta Ultra Glow \u2192 Cyan El\u00e9ctrico. EL M\u00c1XIMO.',price:50000,theme:'theme-beast',skinClass:'skin-beast',rarity:'mythic',minRank:75}
 ];
+
+// ====== THEME CONFIG SYSTEM v4.0 ======
+// hint_color: tile color during memorization phase
+// select_color: tile color when player picks correctly
+// bg_effect: background animation class
+// glow: intensity multiplier (1=normal, 3=max)
+// warp: particle warp colors [r,g,b][]
+const THEME_CONFIGS={
+  'skin-default':  {hint:'#FF00E5',select:'#0046FF',bg:'bg-rain',   glow:1,   warp:[[255,0,229],[0,70,255],[255,255,0],[0,229,255]]},
+  'skin-electric': {hint:'#1a1aff',select:'#00ff88',bg:'bg-lightning',glow:1.2, warp:[[0,200,255],[100,100,255],[0,255,136],[255,255,0]]},
+  'skin-neon':     {hint:'#0099ff',select:'#ffff00',bg:'bg-rain-neon',glow:1.3, warp:[[0,153,255],[255,255,0],[255,0,255],[0,255,255]]},
+  'skin-ocean':    {hint:'#0088cc',select:'#c8a000',bg:'bg-ocean',  glow:1,   warp:[[0,136,204],[0,200,255],[0,80,150],[0,240,255]]},
+  'skin-toxic':    {hint:'#bbbb00',select:'#00ff44',bg:'bg-bubbles',glow:1.1, warp:[[187,187,0],[0,255,68],[0,180,0],[200,255,0]]},
+  'skin-sunset':   {hint:'#ff6600',select:'#9900cc',bg:'bg-sunset', glow:1,   warp:[[255,102,0],[255,0,102],[200,0,180],[255,200,0]]},
+  'skin-storm':    {hint:'#8888aa',select:'#ffffff',bg:'bg-storm',  glow:1.2, warp:[[119,136,255],[200,200,255],[100,100,180],[255,255,255]]},
+  'skin-mint':     {hint:'#44ffaa',select:'#00eeee',bg:'',          glow:1,   warp:[[68,255,170],[0,220,220],[0,180,120],[100,255,200]]},
+  'skin-coral':    {hint:'#ff7744',select:'#ffee00',bg:'',          glow:1,   warp:[[255,119,68],[255,200,0],[200,80,40],[255,160,80]]},
+  'skin-steel':    {hint:'#8899aa',select:'#ccddee',bg:'',          glow:1,   warp:[[136,153,170],[180,200,220],[80,100,120],[200,220,240]]},
+  // rare
+  'skin-ice':      {hint:'#00ffff',select:'#ffffff',bg:'bg-snow',   glow:1.3, warp:[[0,255,255],[200,240,255],[0,180,220],[170,238,255]]},
+  'skin-lava':     {hint:'#990000',select:'#ff6600',bg:'bg-fire',   glow:1.4, warp:[[255,100,0],[255,50,0],[200,0,0],[255,200,0]]},
+  'skin-gold':     {hint:'#cc8800',select:'#ffffaa',bg:'bg-gold',   glow:1.4, warp:[[255,200,0],[255,240,100],[200,150,0],[255,255,200]]},
+  'skin-sakura':   {hint:'#ffaacc',select:'#ffffff',bg:'bg-sakura', glow:1.2, warp:[[255,170,204],[255,200,220],[200,100,150],[255,220,240]]},
+  'skin-candy':    {hint:'#ff55aa',select:'#00ddcc',bg:'bg-confetti',glow:1.3, warp:[[255,85,170],[0,221,204],[255,100,200],[100,255,240]]},
+  'skin-jade':     {hint:'#00aa55',select:'#ffffff',bg:'',          glow:1.2, warp:[[0,170,85],[0,220,100],[0,120,60],[100,255,150]]},
+  'skin-thunder':  {hint:'#ffff00',select:'#ffffff',bg:'bg-lightning',glow:1.3,warp:[[255,255,0],[255,255,200],[200,200,0],[255,255,100]]},
+  'skin-ruby':     {hint:'#ff2244',select:'#ffffff',bg:'',          glow:1.2, warp:[[255,34,68],[255,0,50],[180,0,30],[255,120,120]]},
+  'skin-frost':    {hint:'#88ccff',select:'#ffffff',bg:'bg-snow',   glow:1.2, warp:[[136,204,255],[200,230,255],[80,160,220],[220,240,255]]},
+  'skin-dusk':     {hint:'#cc44aa',select:'#ffcc00',bg:'',          glow:1.1, warp:[[204,68,170],[180,0,150],[255,100,200],[255,200,100]]},
+  // epic
+  'skin-crystal':  {hint:'#aaddff',select:'#ff88ff',bg:'bg-crystal',glow:1.6, warp:[[255,0,0],[0,255,136],[0,204,255],[170,0,255]]},
+  'skin-galaxy':   {hint:'#8800ff',select:'#ffdd88',bg:'bg-nebula', glow:1.6, warp:[[170,68,255],[255,0,200],[0,100,255],[255,200,100]]},
+  'skin-ember':    {hint:'#ff4400',select:'#ffaa00',bg:'bg-fire',   glow:1.5, warp:[[255,68,0],[255,140,0],[200,30,0],[255,200,50]]},
+  'skin-aurora':   {hint:'#00ff88',select:'#cc44ff',bg:'bg-aurora', glow:1.6, warp:[[0,255,136],[140,0,255],[0,200,255],[100,255,200]]},
+  'skin-phantom':  {hint:'#220022',select:'#9900ff',bg:'bg-phantom',glow:1.5, warp:[[100,0,180],[50,0,80],[180,0,255],[30,0,50]]},
+  'skin-jungle':   {hint:'#22cc44',select:'#ffee00',bg:'',          glow:1.3, warp:[[34,204,68],[255,238,0],[0,150,30],[150,255,50]]},
+  'skin-royal':    {hint:'#8844ff',select:'#ffcc00',bg:'',          glow:1.4, warp:[[136,68,255],[255,204,0],[80,0,200],[200,150,255]]},
+  'skin-blood':    {hint:'#ff0033',select:'#ffffff',bg:'bg-fire',   glow:1.5, warp:[[255,0,51],[200,0,0],[255,50,50],[255,200,200]]},
+  'skin-cyber':    {hint:'#ffcc00',select:'#000000',bg:'bg-cyber',  glow:1.5, warp:[[255,204,0],[0,204,255],[255,100,0],[0,255,200]]},
+  'skin-solar':    {hint:'#ffbb00',select:'#ff4400',bg:'bg-solar',  glow:1.5, warp:[[255,187,0],[255,100,0],[255,255,0],[200,80,0]]},
+  // legendary
+  'skin-matrix':   {hint:'#00cc22',select:'#88ff00',bg:'bg-matrix', glow:2,   warp:[[0,255,65],[0,180,0],[100,255,0],[0,100,0]]},
+  'skin-inferno':  {hint:'#ff2200',select:'#ffaa00',bg:'bg-fire',   glow:2,   warp:[[255,34,0],[255,140,0],[180,0,0],[255,80,0]]},
+  'skin-nebula':   {hint:'#bb44ff',select:'#00ffee',bg:'bg-nebula', glow:1.8, warp:[[187,68,255],[0,255,238],[100,0,200],[255,100,255]]},
+  'skin-arctic':   {hint:'#4488ff',select:'#00ffee',bg:'bg-snow',   glow:1.8, warp:[[68,136,255],[0,255,238],[150,200,255],[0,200,255]]},
+  'skin-void':     {hint:'#334444',select:'#ffffff',bg:'bg-void',   glow:1.8, warp:[[40,0,80],[20,0,40],[80,0,150],[10,0,20]]},
+  'skin-magma':    {hint:'#ff6600',select:'#cc0000',bg:'bg-fire',   glow:2,   warp:[[255,102,0],[200,0,0],[255,50,0],[150,30,0]]},
+  // mythic
+  'skin-phoenix':  {hint:'#ff6600',select:'#ffcc00',bg:'bg-fire',   glow:2.5, warp:[[255,102,0],[255,220,0],[200,50,0],[255,180,0]]},
+  'skin-shadow':   {hint:'#555566',select:'#000000',bg:'bg-shadow', glow:1.5, warp:[[80,80,100],[40,40,60],[120,120,150],[20,20,30]]},
+  'skin-prism':    {hint:'#ff0000',select:'#ffffff',bg:'bg-prism',  glow:3,   warp:[[255,0,0],[0,255,136],[0,204,255],[170,0,255]]},
+  'skin-beast':    {hint:'#FF00E5',select:'#00ffff',bg:'bg-beast',  glow:3,   warp:[[255,0,229],[0,255,255],[255,200,0],[0,200,255]]},
+};
 
 const CHESTS_DATA=[
   {id:'chest-common',emoji:'\u{1F4E6}',price:50,rarity:'common'},
@@ -140,19 +194,37 @@ function renderCodesScreen(){const container=document.getElementById('codes-list
 let currentStoreTab='themes';
 function renderStore(){UI.updateStoreGems(Storage.getGems());const c=document.getElementById('store-items-container');c.innerHTML='';if(currentStoreTab==='themes')renderThemes(c);else if(currentStoreTab==='chests')renderChests(c);else renderPowerups(c);}
 
+const ALL_BG_CLASSES=['bg-fire','bg-ocean','bg-neon','bg-dark','bg-rain','bg-rain-neon','bg-lightning','bg-bubbles','bg-sunset','bg-storm','bg-snow','bg-gold','bg-sakura','bg-confetti','bg-crystal','bg-nebula','bg-aurora','bg-phantom','bg-cyber','bg-solar','bg-matrix','bg-void','bg-shadow','bg-prism','bg-beast'];
+
 function updateBackgroundAmbience(themeId, animated=true){
   const body = document.body;
-  body.className = body.className.replace(/theme-\w+/g,'').trim();
-  body.classList.remove('bg-fire', 'bg-ocean', 'bg-neon', 'bg-dark', 'bg-flash');
+  body.classList.remove(...ALL_BG_CLASSES,'bg-flash');
 
-  if(themeId.includes('lava') || themeId.includes('inferno') || themeId.includes('magma') || themeId.includes('phoenix')){
-    body.classList.add('bg-fire');
-  } else if(themeId.includes('ocean') || themeId.includes('ice') || themeId.includes('arctic')){
-    body.classList.add('bg-ocean');
-  } else if(themeId.includes('neon') || themeId.includes('cyber')){
-    body.classList.add('bg-neon');
-  } else if(themeId.includes('shadow') || themeId.includes('void') || themeId.includes('darkness')){
-    body.classList.add('bg-dark');
+  // Look up config first
+  const cfg=THEME_CONFIGS[themeId]||THEME_CONFIGS['skin-'+themeId]||null;
+  if(cfg&&cfg.bg){
+    body.classList.add(cfg.bg);
+  } else {
+    // Fallback by keyword for equipped skin names
+    const id=themeId||'';
+    if(id.includes('lava')||id.includes('inferno')||id.includes('magma')||id.includes('phoenix')||id.includes('blood')){body.classList.add('bg-fire');}
+    else if(id.includes('ocean')){body.classList.add('bg-ocean');}
+    else if(id.includes('ice')||id.includes('frost')){body.classList.add('bg-snow');}
+    else if(id.includes('arctic')){body.classList.add('bg-snow');}
+    else if(id.includes('neon')){body.classList.add('bg-rain-neon');}
+    else if(id.includes('cyber')){body.classList.add('bg-cyber');}
+    else if(id.includes('shadow')){body.classList.add('bg-shadow');}
+    else if(id.includes('void')){body.classList.add('bg-void');}
+    else if(id.includes('matrix')){body.classList.add('bg-matrix');}
+    else if(id.includes('galaxy')||id.includes('nebula')){body.classList.add('bg-nebula');}
+    else if(id.includes('aurora')){body.classList.add('bg-aurora');}
+    else if(id.includes('beast')){body.classList.add('bg-beast');}
+    else if(id.includes('prism')){body.classList.add('bg-prism');}
+    else if(id.includes('gold')){body.classList.add('bg-gold');}
+    else if(id.includes('sakura')){body.classList.add('bg-sakura');}
+    else if(id.includes('storm')||id.includes('thunder')){body.classList.add('bg-storm');}
+    else if(id.includes('toxic')){body.classList.add('bg-bubbles');}
+    else if(id.includes('phantom')){body.classList.add('bg-phantom');}
   }
 
   if(animated) {
@@ -245,37 +317,33 @@ function getRarityConfig(rarity){
   return cfg[rarity]||cfg.common;
 }
 
-// Apply full skin theme with CSS variable updates
+// Apply full skin theme with CSS variable updates — uses THEME_CONFIGS v4.0
 function applyFullSkinTheme(skinId){
   const root=document.documentElement;
-  if(skinId.includes('lava')||skinId.includes('inferno')||skinId.includes('magma')){
-    root.style.setProperty('--tile-active','linear-gradient(135deg,#ff6600,#cc2200)');
-    root.style.setProperty('--tile-glow','#ff4400');
-    root.style.setProperty('--particle-color','255,100,0');
-  } else if(skinId.includes('ice')||skinId.includes('arctic')||skinId.includes('frost')){
-    root.style.setProperty('--tile-active','linear-gradient(135deg,#a8e6ff,#00cfff)');
-    root.style.setProperty('--tile-glow','#00cfff');
-    root.style.setProperty('--particle-color','0,207,255');
-  } else if(skinId.includes('void')||skinId.includes('shadow')){
-    root.style.setProperty('--tile-active','linear-gradient(135deg,#1a0030,#0d0010)');
-    root.style.setProperty('--tile-glow','#4400aa');
-    root.style.setProperty('--particle-color','80,0,150');
-  } else if(skinId.includes('galaxy')||skinId.includes('nebula')||skinId.includes('aurora')){
-    root.style.setProperty('--tile-active','linear-gradient(135deg,#7b2fff,#0a0a2e)');
-    root.style.setProperty('--tile-glow','#aa44ff');
-    root.style.setProperty('--particle-color','170,68,255');
-  } else if(skinId.includes('gold')){
-    root.style.setProperty('--tile-active','linear-gradient(135deg,#ffe066,#ffaa00)');
-    root.style.setProperty('--tile-glow','#ffcc00');
-    root.style.setProperty('--particle-color','255,200,0');
-  } else if(skinId.includes('prism')||skinId.includes('crystal')){
-    root.style.setProperty('--tile-active','linear-gradient(135deg,#ff0000,#00ff88,#00ccff)');
-    root.style.setProperty('--tile-glow','#ffffff');
-    root.style.setProperty('--particle-color','200,200,255');
+  const cfg=THEME_CONFIGS[skinId]||null;
+
+  if(cfg){
+    // hint_color → tile flash during memorization
+    root.style.setProperty('--tile-active',cfg.hint);
+    root.style.setProperty('--tile-glow',cfg.hint);
+    // select_color → correct answer feedback
+    root.style.setProperty('--select-color',cfg.select);
+    // glow intensity
+    const g=cfg.glow||1;
+    root.style.setProperty('--theme-glow-mult',g);
   } else {
-    root.style.removeProperty('--tile-active');
-    root.style.removeProperty('--tile-glow');
-    root.style.removeProperty('--particle-color');
+    // fallback: derive from skin name
+    if(skinId.includes('lava')||skinId.includes('inferno')||skinId.includes('magma')){
+      root.style.setProperty('--tile-active','#ff4400');root.style.setProperty('--tile-glow','#ff4400');root.style.setProperty('--select-color','#ff6600');
+    } else if(skinId.includes('ice')||skinId.includes('arctic')||skinId.includes('frost')){
+      root.style.setProperty('--tile-active','#00cfff');root.style.setProperty('--tile-glow','#00cfff');root.style.setProperty('--select-color','#ffffff');
+    } else if(skinId.includes('void')||skinId.includes('shadow')){
+      root.style.setProperty('--tile-active','#6600ff');root.style.setProperty('--tile-glow','#6600ff');root.style.setProperty('--select-color','#ffffff');
+    } else if(skinId.includes('galaxy')||skinId.includes('nebula')||skinId.includes('aurora')){
+      root.style.setProperty('--tile-active','#aa44ff');root.style.setProperty('--tile-glow','#aa44ff');root.style.setProperty('--select-color','#ffdd88');
+    } else {
+      root.style.removeProperty('--tile-active');root.style.removeProperty('--tile-glow');root.style.setProperty('--select-color','#00FF57');
+    }
   }
   window.dispatchEvent(new CustomEvent('skinChange',{detail:{skinId}}));
 }
@@ -301,7 +369,7 @@ function renderThemes(c){
       lastRarity=skin.rarity;
       const header=document.createElement('div');
       header.className='rarity-section-header';
-      header.style.cssText=`width:100%;text-align:center;padding:12px 4px 4px;font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;letter-spacing:3px;color:${rc.color};text-shadow:0 0 10px ${rc.color};border-top:1px solid ${rc.border};margin-top:10px;`;
+      header.style.cssText=`grid-column:1/-1;width:100%;text-align:center;padding:12px 4px 4px;font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;letter-spacing:3px;color:${rc.color};text-shadow:0 0 10px ${rc.color};border-top:1px solid ${rc.border};margin-top:10px;`;
       header.textContent=`${rc.emoji} ${rc.label} ${rc.emoji}`;
       c.appendChild(header);
     }
@@ -592,13 +660,20 @@ const ParticleSystem=(function(){
   }
 
   function updateSkinColor(skinId){
-    if(skinId.includes('lava')||skinId.includes('inferno')||skinId.includes('magma')){skinParticleColor=[255,100,0];warpColors=[[255,100,0],[255,200,0],[255,50,0],[200,0,0]];}
-    else if(skinId.includes('ice')||skinId.includes('arctic')||skinId.includes('frost')){skinParticleColor=[0,207,255];warpColors=[[0,207,255],[200,240,255],[0,150,220],[160,230,255]];}
-    else if(skinId.includes('void')||skinId.includes('shadow')){skinParticleColor=[80,0,150];warpColors=[[80,0,150],[40,0,80],[120,0,200],[20,0,40]];}
-    else if(skinId.includes('galaxy')||skinId.includes('nebula')||skinId.includes('aurora')){skinParticleColor=[170,68,255];warpColors=[[170,68,255],[255,0,200],[0,100,255],[255,200,100]];}
-    else if(skinId.includes('gold')){skinParticleColor=[255,200,0];warpColors=[[255,200,0],[255,240,100],[200,150,0],[255,255,200]];}
-    else if(skinId.includes('prism')||skinId.includes('crystal')){skinParticleColor=[200,200,255];warpColors=[[255,0,0],[0,255,136],[0,204,255],[170,0,255]];}
-    else{skinParticleColor=[0,229,255];warpColors=[[255,255,255],[0,229,255],[255,0,255],[255,255,0]];}
+    const cfg=THEME_CONFIGS[skinId]||THEME_CONFIGS['skin-'+skinId]||null;
+    if(cfg&&cfg.warp){
+      warpColors=cfg.warp;
+      skinParticleColor=cfg.warp[0];
+    } else {
+      // keyword fallback
+      if(skinId.includes('lava')||skinId.includes('inferno')||skinId.includes('magma')){skinParticleColor=[255,100,0];warpColors=[[255,100,0],[255,200,0],[255,50,0],[200,0,0]];}
+      else if(skinId.includes('ice')||skinId.includes('arctic')||skinId.includes('frost')){skinParticleColor=[0,207,255];warpColors=[[0,207,255],[200,240,255],[0,150,220],[160,230,255]];}
+      else if(skinId.includes('void')||skinId.includes('shadow')){skinParticleColor=[80,0,150];warpColors=[[80,0,150],[40,0,80],[120,0,200],[20,0,40]];}
+      else if(skinId.includes('galaxy')||skinId.includes('nebula')||skinId.includes('aurora')){skinParticleColor=[170,68,255];warpColors=[[170,68,255],[255,0,200],[0,100,255],[255,200,100]];}
+      else if(skinId.includes('gold')){skinParticleColor=[255,200,0];warpColors=[[255,200,0],[255,240,100],[200,150,0],[255,255,200]];}
+      else if(skinId.includes('prism')||skinId.includes('crystal')){skinParticleColor=[200,200,255];warpColors=[[255,0,0],[0,255,136],[0,204,255],[170,0,255]];}
+      else{skinParticleColor=[0,229,255];warpColors=[[255,255,255],[0,229,255],[255,0,255],[255,255,0]];}
+    }
   }
 
   function init(){
@@ -705,7 +780,8 @@ document.querySelectorAll('.store-tab').forEach(tab=>{tab.addEventListener('poin
 document.getElementById('btn-store-back').addEventListener('pointerdown',()=>{Audio.menuClick();UI.updateMenuStats(Storage.getBestLevel(),Storage.getGems(),Storage.getStreak());updateBackgroundAmbience(Storage.getEquippedSkin(), false);UI.showScreen('screen-menu');});
 document.getElementById('btn-settings-back').addEventListener('pointerdown',()=>{const name=document.getElementById('input-username')?.value||'JUGADOR';Storage.setUsername(name);UI.updatePlayerNames(Storage.getUsername());const audioOn=true;Storage.setAudio(audioOn);Audio.active=audioOn;localStorage.setItem('lmx_volume',document.getElementById('volume-slider')?.value||'70');localStorage.setItem('lmx_vibration',document.getElementById('toggle-vibration')?.checked??true);localStorage.setItem('lmx_accel',document.getElementById('toggle-accel')?.checked??false);localStorage.setItem('lmx_particles',document.getElementById('particle-density')?.value||'60');localStorage.setItem('lmx_difficulty',document.getElementById('select-difficulty')?.value||'normal');showToast(t('settingsSaved'));UI.updateMenuStats(Storage.getBestLevel(),Storage.getGems(),Storage.getStreak());UI.updateRankDisplay(Storage.getBestLevel());UI.showScreen('screen-menu');});
 const langSel=document.getElementById('select-lang');if(langSel)langSel.addEventListener('change',e=>{localStorage.setItem('lmx_lang',e.target.value);document.documentElement.lang=e.target.value;applyTranslations();UI.updateDailyMission(Storage.getDailyMission());});
-document.getElementById('btn-apply-code').addEventListener('pointerdown',()=>{const code=document.getElementById('input-code')?.value.toLowerCase().trim();const fb=document.getElementById('code-feedback');if(!code)return;if(Storage.isCodeUsed(code)){if(fb)fb.textContent=t('codeUsed');return;}const fn=SECRET_CODES[code];if(fn){const msg=fn();Storage.markCodeUsed(code);if(fb)fb.textContent=`\u2705 ${msg}`;Audio.success();updateBackgroundAmbience('lava', false);vibrate(40);renderStore();UI.updateMenuStats(Storage.getBestLevel(),Storage.getGems(),Storage.getStreak());setTimeout(()=>updateBackgroundAmbience(Storage.getEquippedSkin(), false),2000);}else{if(fb)fb.textContent=t('codeInvalid');}if(document.getElementById('input-code'))document.getElementById('input-code').value='';});
+document.getElementById('btn-apply-code').addEventListener('pointerdown',()=>{const code=document.getElementById('input-code')?.value.toLowerCase().trim();const fb=document.getElementById('code-feedback');if(!code)return;if(Storage.isCodeUsed(code)){if(fb)fb.textContent=t('codeUsed');return;}const fn=SECRET_CODES[code];if(fn){const msg=fn();// Admin/navigation codes never get marked as used (can be reused infinitely)
+if(!ADMIN_CODES.includes(code))Storage.markCodeUsed(code);if(fb)fb.textContent=`\u2705 ${msg}`;Audio.success();updateBackgroundAmbience('lava', false);vibrate(40);renderStore();UI.updateMenuStats(Storage.getBestLevel(),Storage.getGems(),Storage.getStreak());setTimeout(()=>updateBackgroundAmbience(Storage.getEquippedSkin(), false),2000);}else{if(fb)fb.textContent=t('codeInvalid');}if(document.getElementById('input-code'))document.getElementById('input-code').value='';});
 document.querySelectorAll('.btn-mode-play').forEach(btn=>{btn.addEventListener('pointerdown',()=>{Audio.init();Audio.menuClick();vibrate(15);UI.showScreen('screen-game');
 const md = btn.dataset.mode;
 if(md === 'earthquake' || md === 'chaos') updateBackgroundAmbience('lava', true);
